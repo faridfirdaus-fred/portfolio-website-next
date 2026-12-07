@@ -13,8 +13,8 @@ import { useAnimate } from "framer-motion";
 
 export const ClipPathLink = () => {
   return (
-    <div className="bg-secondary md:mt-24 px-4 py-12">
-      <div className="mx-auto max-w-6xl">
+    <div className="bg-secondary md:mt-24 py-12">
+      <div className="w-full max-w-6xl mx-auto px-6 md:px-12">
         <div className="text-center mb-8">
           <p className="text-xs uppercase tracking-widest font-bold opacity-60 mb-1">
             Network &amp; Profiles

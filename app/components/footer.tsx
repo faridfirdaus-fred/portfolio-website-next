@@ -13,8 +13,9 @@ import { FaXTwitter } from "react-icons/fa6";
 
 const Footer: React.FC = () => {
   return (
-    <footer className="bg-primary px-8 md:px-24 py-14 text-secondary/90 md:mt-32 border-t border-primary/20">
-      <div className="max-w-6xl mx-auto grid grid-cols-1 gap-12 md:grid-cols-3">
+    <footer className="bg-primary py-14 text-secondary/90 md:mt-32 border-t border-primary/20">
+      <div className="w-full max-w-6xl mx-auto px-6 md:px-12">
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-3">
         {/* First Section */}
         <div className="flex flex-col items-start">
           <h4 className="font-semibold text-lg mb-3 text-secondary tracking-wide font-outfit">
@@ -134,11 +135,12 @@ const Footer: React.FC = () => {
             </li>
           </ul>
         </div>
-      </div>
+        </div>
 
-      <div className="mt-14 pt-8 border-t border-secondary/10 text-center max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center text-xs opacity-70 gap-2">
-        <p>&copy; {new Date().getFullYear()} Farid Firdaus. All rights reserved.</p>
-        <p>Crafted with Next.js, TypeScript &amp; Tailwind CSS</p>
+        <div className="mt-14 pt-8 border-t border-secondary/10 text-center flex flex-col sm:flex-row justify-between items-center text-xs opacity-70 gap-2">
+          <p>&copy; {new Date().getFullYear()} Farid Firdaus. All rights reserved.</p>
+          <p>Crafted with Next.js, TypeScript &amp; Tailwind CSS</p>
+        </div>
       </div>
     </footer>
   );

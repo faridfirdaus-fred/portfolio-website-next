@@ -98,19 +98,19 @@ const Navbar: React.FC = () => {
           <div className="space-x-8 flex items-center text-base font-semibold tracking-wide">
             <Link
               href="/"
-              className="hover:opacity-75 transition-opacity px-2 py-1"
+              className="hover:opacity-75 transition-opacity py-1"
             >
               Home
             </Link>
             <Link
               href="/work"
-              className="hover:opacity-75 transition-opacity px-2 py-1"
+              className="hover:opacity-75 transition-opacity py-1"
             >
               Work
             </Link>
             <Link
               href="/contact"
-              className="hover:opacity-75 transition-opacity px-2 py-1"
+              className="hover:opacity-75 transition-opacity py-1"
             >
               Contact
             </Link>
