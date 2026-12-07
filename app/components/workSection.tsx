@@ -47,6 +47,18 @@ export const projects: Project[] = [
     isPrivate: true,
   },
   {
+    id: "temutix-platform",
+    title: "TemuTix Multi-Tenant Event Ticketing Platform",
+    category: "fullstack",
+    badge: "Multi-Tenant Ticketing & SaaS",
+    description:
+      "Multi-tenant event ticketing platform uniting Online and On-The-Spot sales over a single inventory. Features NIK-bound anti-scalping purchase limits, server-side QR gate check-in, affiliate commission ledgers, and auditable financial settlements.",
+    tags: ["Next.js 16", "NestJS", "PostgreSQL", "Redis", "Cloudflare Workers", "Multi-Tenant"],
+    image: "/projects/temutix-platform.webp",
+    liveUrl: "https://temutix.web.id",
+    isPrivate: true,
+  },
+  {
     id: "hotspot-linux",
     title: "Linux 5 GHz Hotspot Kernel Patch (Intel Wi-Fi 6)",
     category: "systems",
@@ -80,6 +92,7 @@ export const projects: Project[] = [
     tags: ["Cryptography", "AppSec", "TypeScript", "Ruby", "Binary Analysis", "Security"],
     image: "/projects/firdauscipher.webp",
     githubUrl: "https://github.com/faridfirdaus-fred/firdauscipher",
+    liveUrl: "https://firdauscipher.vercel.app",
     isPrivate: false,
   },
   {
@@ -183,10 +196,10 @@ export const projects: Project[] = [
 
 const categoryFilters: { key: ProjectCategory; label: string }[] = [
   { key: "all", label: "All Projects" },
+  { key: "fullstack", label: "Fullstack & Cloud" },
+  { key: "software-engineering", label: "Software Engineering" },
   { key: "appsec", label: "AppSec & Cryptography" },
   { key: "systems", label: "Systems & Linux" },
-  { key: "fullstack", label: "Fullstack & Cloud" },
-  { key: "software-engineering", label: "Software & Distributed Tools" },
 ];
 
 const WorkSection: React.FC = () => {
@@ -215,14 +228,14 @@ const WorkSection: React.FC = () => {
       {/* Header */}
       <div className="text-left mb-12">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/20 bg-primary/5 text-xs font-semibold tracking-wider uppercase mb-3">
-          <FaShieldAlt className="w-3 h-3 text-primary" />
-          <span>Curated Systems, Kernel &amp; Security Engineering</span>
+          <FaCode className="w-3 h-3 text-primary" />
+          <span>Software Engineering, Systems &amp; Application Security</span>
         </div>
         <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight font-outfit text-primary">
           Engineered for Resilience &amp; Scale
         </h1>
         <p className="mt-3 text-base sm:text-lg opacity-80 max-w-2xl font-normal leading-relaxed">
-          A showcase of real-world software architecture, Linux kernel driver patching, cryptography labs, and enterprise cloud systems.
+          A showcase of production fullstack applications, multi-tenant cloud platforms, systems engineering, and application security research.
         </p>
 
         {/* Filter Tags */}
