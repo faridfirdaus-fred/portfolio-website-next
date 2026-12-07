@@ -42,6 +42,7 @@ export const projects: Project[] = [
     description:
       "Modern frontend platform for the EGDev CaaS cloud infrastructure deployed at egcloud.id. Features cloud container provisioning, orchestration monitoring, and unified administrative dashboard control.",
     tags: ["Cloud Infrastructure", "CaaS", "Next.js", "Enterprise Architecture", "DevOps"],
+    image: "/projects/egcloud-caas.webp",
     liveUrl: "https://egcloud.id",
     isPrivate: true,
   },
@@ -53,6 +54,7 @@ export const projects: Project[] = [
     description:
       "Kernel-level driver patch for Intel Wi-Fi 6 (AX200/AX201 iwlmvm module) on Ubuntu/Linux that circumvents restrictive Location Aware Regulatory (LAR) to enable high-speed 5 GHz AP / hotspot mode.",
     tags: ["Linux Kernel", "Kernel Module Patching", "Networking", "C", "Bash", "Ubuntu"],
+    image: "/projects/hotspot-linux.webp",
     githubUrl: "https://github.com/faridfirdaus-fred/hotspot-linux",
     isPrivate: false,
   },
@@ -64,6 +66,7 @@ export const projects: Project[] = [
     description:
       "Low-level Linux hardware utility and CLI controller for Clevo laptop barebones (NP50RNA and similar). Communicates with hardware registers to control single-zone RGB states, brightness, and colors.",
     tags: ["Linux Drivers", "Hardware Interface", "C", "CLI Tool", "System Automation"],
+    image: "/projects/clevo-backlight.webp",
     githubUrl: "https://github.com/faridfirdaus-fred/clevo-backlight",
     isPrivate: false,
   },
@@ -75,6 +78,7 @@ export const projects: Project[] = [
     description:
       "Client-side cryptographic testbed implementing 8 classic and contemporary cipher algorithms for text and binary streams in TypeScript, paired with an independent Ruby verification suite.",
     tags: ["Cryptography", "AppSec", "TypeScript", "Ruby", "Binary Analysis", "Security"],
+    image: "/projects/firdauscipher.webp",
     githubUrl: "https://github.com/faridfirdaus-fred/firdauscipher",
     isPrivate: false,
   },
@@ -86,6 +90,7 @@ export const projects: Project[] = [
     description:
       "Empirical benchmark evaluating Post-Quantum Cryptography key exchange over TLS 1.3 across HTTP/3 (QUIC) and HTTP/2, measuring packet fragmentation, handshake latency, and packet loss impact.",
     tags: ["Post-Quantum Cryptography", "TLS 1.3", "HTTP/3 QUIC", "Packet Analysis", "AppSec"],
+    image: "/projects/pqc-tls-research.webp",
     isPrivate: true,
   },
   {
@@ -96,6 +101,7 @@ export const projects: Project[] = [
     description:
       "End-to-end forensic telemetry framework for Software-Defined Networks (SDN). Ingests OpenFlow traffic, correlates attack paths, performs anomaly detection, and reconstructs incident timelines.",
     tags: ["Network Forensics", "SDN", "Anomaly Detection", "AppSec", "Python", "Incident Response"],
+    image: "/projects/sdn-forensic-framework.webp",
     githubUrl: "https://github.com/faridfirdaus-fred/sdn-forensic-framework",
     isPrivate: false,
   },
@@ -107,6 +113,7 @@ export const projects: Project[] = [
     description:
       "Official web platform and management control panel for the Baren game ecosystem. Engineered with Next.js 16, Drizzle ORM, and Neon Serverless Postgres, deployed on Cloudflare Workers edge runtime.",
     tags: ["Next.js", "Drizzle ORM", "Neon Postgres", "Cloudflare Workers", "TypeScript"],
+    image: "/projects/baren-platform.webp",
     githubUrl: "https://github.com/faridfirdaus-fred/baren",
     isPrivate: false,
   },
@@ -118,6 +125,7 @@ export const projects: Project[] = [
     description:
       "High-performance benchmark suite pairing a FastAPI backend with a Next.js visualization dashboard to measure execution bottlenecks across thread pools, multiprocessing, and MPI (mpi4py).",
     tags: ["Distributed Systems", "FastAPI", "MPI (mpi4py)", "Next.js", "Python", "Concurrency"],
+    image: "/projects/hybrid-computing-analyzer.webp",
     githubUrl: "https://github.com/faridfirdaus-fred/hybrid-computing-analyzer",
     isPrivate: false,
   },
@@ -129,6 +137,7 @@ export const projects: Project[] = [
     description:
       "Lightweight, zero-credential follower inspection tool featuring a floating interactive interface. Parses exported JSON files completely within the client browser without external telemetry or ban risk.",
     tags: ["Privacy", "Zero-Knowledge", "TypeScript", "React", "Client-Side Processing"],
+    image: "/projects/ig-unfollow-checker.webp",
     githubUrl: "https://github.com/faridfirdaus-fred/ig-unfollow-checker",
     isPrivate: false,
   },
@@ -140,7 +149,7 @@ export const projects: Project[] = [
     description:
       "Interactive mathematical computation platform designed for numerical calculus, complex number transformations, and matrix determinant solving with real-time algorithmic calculations.",
     tags: ["Algorithms", "Math Engine", "JavaScript", "Tailwind CSS", "Educational Tech"],
-    image: "/calcumat.png",
+    image: "/projects/calcumat.webp",
     githubUrl: "https://github.com/faridfirdaus-fred/calculus-project",
     liveUrl: "https://faridfirdaus-fred.github.io/calculus-project/",
     isPrivate: false,
@@ -153,6 +162,7 @@ export const projects: Project[] = [
     description:
       "Academic grade reporting platform with multi-tier role-based access control (administrators, teachers, students), Excel batch import/export pipelines, and secure session management.",
     tags: ["RBAC", "Express.js", "React", "Data Pipelines", "Authentication", "REST API"],
+    image: "/projects/rapor-digital.webp",
     githubUrl: "https://github.com/faridfirdaus-fred/rapor-digital",
     isPrivate: false,
   },
@@ -164,7 +174,7 @@ export const projects: Project[] = [
     description:
       "Personal portfolio platform engineered on Next.js 15 App Router & React 19. Designed for sub-100ms interactions, zero bundle bloat, tactile SVG grain overlay, and 100/100 Lighthouse performance metrics.",
     tags: ["Next.js 15", "React 19", "Tailwind CSS", "TypeScript", "Performance"],
-    image: "/portfolio.png",
+    image: "/projects/portfolio-next.webp",
     githubUrl: "https://github.com/faridfirdaus-fred/portfolio-website-next",
     liveUrl: "https://portfolio-website-next-coral.vercel.app/",
     isPrivate: false,
@@ -242,7 +252,7 @@ const WorkSection: React.FC = () => {
         className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch"
       >
         <AnimatePresence mode="popLayout">
-          {filteredProjects.map((project) => (
+          {filteredProjects.map((project, index) => (
             <motion.article
               layout
               key={project.id}
@@ -255,12 +265,14 @@ const WorkSection: React.FC = () => {
               <div>
                 {/* Visual Preview / Architecture Banner */}
                 {project.image ? (
-                  <div className="relative w-full h-48 sm:h-56 rounded-2xl overflow-hidden border border-primary/15 bg-white mb-6">
+                  <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden border border-primary/15 bg-primary/5 mb-6">
                     <Image
                       src={project.image}
                       alt={project.title}
                       fill
-                      sizes="(max-width: 768px) 100vw, 50vw"
+                      priority={index < 2}
+                      quality={80}
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 520px"
                       className="object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                   </div>
