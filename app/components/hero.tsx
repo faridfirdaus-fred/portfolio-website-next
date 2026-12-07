@@ -21,8 +21,7 @@ const Hero = () => {
         animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
         transition={{ duration: 0.35, ease: "easeOut" }}
       >
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/20 bg-primary/5 text-xs font-semibold tracking-wider uppercase mb-3">
-          <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
+        <div className="inline-flex items-center px-3 py-1 rounded-full border border-primary/20 bg-primary/5 text-xs font-semibold tracking-wider uppercase mb-3">
           <span>Available for Roles &amp; AppSec Research</span>
         </div>
 
