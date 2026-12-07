@@ -249,7 +249,7 @@ const WorkSection: React.FC = () => {
       {/* Projects Grid */}
       <motion.div
         layout
-        className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch"
+        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch"
       >
         <AnimatePresence mode="popLayout">
           {filteredProjects.map((project, index) => (
@@ -260,76 +260,76 @@ const WorkSection: React.FC = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.98 }}
               transition={{ duration: 0.2 }}
-              className="group flex flex-col justify-between rounded-3xl border border-primary/20 bg-[#E5E4E3] p-6 sm:p-8 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-200"
+              className="group flex flex-col justify-between rounded-2xl border border-primary/20 bg-[#E5E4E3] p-5 sm:p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-200"
             >
               <div>
                 {/* Visual Preview / Architecture Banner */}
                 {project.image ? (
-                  <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden border border-primary/15 bg-primary/5 mb-6">
+                  <div className="relative w-full aspect-[16/9] rounded-xl overflow-hidden border border-primary/15 bg-primary/5 mb-5">
                     <Image
                       src={project.image}
                       alt={project.title}
                       fill
-                      priority={index < 2}
+                      priority={index < 3}
                       quality={80}
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 520px"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 360px"
                       className="object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                   </div>
                 ) : (
-                  <div className="relative w-full h-36 rounded-2xl border border-primary/15 bg-primary/5 p-6 mb-6 flex flex-col justify-center items-start">
-                    <div className="p-3 rounded-xl bg-primary text-secondary mb-2">
+                  <div className="relative w-full aspect-[16/9] rounded-xl border border-primary/15 bg-primary/5 p-5 mb-5 flex flex-col justify-center items-start">
+                    <div className="p-2.5 rounded-xl bg-primary text-secondary mb-2">
                       {getCategoryIcon(project.category)}
                     </div>
-                    <span className="text-xs font-mono font-bold tracking-wider opacity-60">
+                    <span className="text-[11px] font-mono font-bold tracking-wider opacity-60">
                       SYSTEM SPECIFICATION &amp; ARCHITECTURE
                     </span>
                   </div>
                 )}
 
                 {/* Badge & Meta */}
-                <div className="flex items-center justify-between gap-2 mb-2">
-                  <span className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-primary/10 text-primary border border-primary/20">
+                <div className="flex items-center justify-between gap-2 mb-2.5">
+                  <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-primary/10 text-primary border border-primary/20 truncate">
                     {project.badge}
                   </span>
                   {project.isPrivate && (
-                    <span className="inline-flex items-center gap-1 text-[11px] font-mono font-semibold opacity-60 uppercase">
+                    <span className="inline-flex items-center gap-1 text-[10px] font-mono font-semibold opacity-60 uppercase shrink-0">
                       <FaLock className="w-2.5 h-2.5" />
                       <span>Proprietary</span>
                     </span>
                   )}
                 </div>
 
-                <h2 className="text-2xl font-bold tracking-tight font-outfit text-primary mb-3">
+                <h2 className="text-lg sm:text-xl font-bold tracking-tight leading-snug font-outfit text-primary mb-2.5">
                   {project.title}
                 </h2>
 
-                <p className="text-sm sm:text-base opacity-80 leading-relaxed mb-6 font-normal">
+                <p className="text-sm opacity-80 leading-relaxed mb-5 font-normal">
                   {project.description}
                 </p>
               </div>
 
               {/* Tags & Action links */}
               <div>
-                <div className="flex flex-wrap gap-1.5 mb-6">
+                <div className="flex flex-wrap gap-1.5 mb-5">
                   {project.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="px-2.5 py-1 rounded-md text-xs font-medium bg-primary/5 text-primary/80 border border-primary/10"
+                      className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-primary/5 text-primary/80 border border-primary/10"
                     >
                       {tag}
                     </span>
                   ))}
                 </div>
 
-                <div className="flex items-center gap-3 pt-4 border-t border-primary/15">
+                <div className="flex items-center gap-2.5 pt-3.5 border-t border-primary/15">
                   {project.liveUrl && (
                     <a
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`View live site or deployment of ${project.title}`}
-                      className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-primary hover:opacity-75 transition-opacity py-1.5 px-3 rounded-lg border border-primary/20 bg-primary/5"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:opacity-75 transition-opacity py-1.5 px-2.5 rounded-lg border border-primary/20 bg-primary/5"
                     >
                       <FaExternalLinkAlt className="w-3 h-3" />
                       <span>{project.isPrivate ? "Live Platform" : "Live Demo"}</span>
@@ -343,7 +343,7 @@ const WorkSection: React.FC = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`View source code of ${project.title} on GitHub`}
-                      className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-primary hover:opacity-75 transition-opacity py-1.5 px-3 rounded-lg border border-primary/20 hover:bg-primary/5"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:opacity-75 transition-opacity py-1.5 px-2.5 rounded-lg border border-primary/20 hover:bg-primary/5"
                     >
                       <FaGithub className="w-3.5 h-3.5" />
                       <span>Source Code</span>
@@ -351,8 +351,8 @@ const WorkSection: React.FC = () => {
                   )}
 
                   {project.isPrivate && (
-                    <span className="text-xs font-mono opacity-50 ml-auto">
-                      Private Repository
+                    <span className="text-[11px] font-mono opacity-50 ml-auto">
+                      Private Repo
                     </span>
                   )}
                 </div>

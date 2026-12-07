@@ -82,8 +82,8 @@ const Navbar: React.FC = () => {
       )}
 
       {/* Desktop Navbar */}
-      <div className="hidden md:flex items-center w-full px-8 py-5">
-        <div className="flex items-center justify-between w-11/12 mx-auto">
+      <div className="hidden md:flex items-center w-full py-5">
+        <div className="flex items-center justify-between w-full max-w-6xl mx-auto px-6 md:px-12">
           {/* Email / Brand */}
           <div className="flex items-center">
             <Link
