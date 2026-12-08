@@ -12,31 +12,31 @@ import {
   FaFacebook,
   FaReddit,
   FaChevronDown,
-  FaShieldAlt,
+  FaEnvelope,
 } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import ContactForm from "./contactForm";
 
 const faqs = [
   {
-    question: "What technical areas do you focus on?",
+    question: "What types of roles or engagements are you open to?",
     answer:
-      "My core focus is Software Engineering (backend architecture, TypeScript, Node.js, distributed microservices, Next.js) and Application Security (AppSec, OWASP Top 10 defenses, secure authentication, API vulnerability assessments, and defensive coding).",
+      "I am open to full-time Software Engineering and Application Security (AppSec) roles, contract backend or full-stack architecture engagements, and focused security reviews or technical consultations.",
   },
   {
-    question: "Are you open to remote or hybrid opportunities?",
+    question: "Are you available for remote or hybrid collaboration?",
     answer:
-      "Yes, I am fully equipped and experienced with asynchronous and remote collaboration workflows across global time zones, as well as hybrid or on-site arrangements in Indonesia.",
+      "Yes. I work comfortably in asynchronous and remote workflows across international time zones (based in UTC+7), and am also open to hybrid or on-site arrangements in Indonesia.",
   },
   {
-    question: "How do you integrate security into the development lifecycle?",
+    question: "What details help you respond fastest to a project inquiry?",
     answer:
-      "Security is prioritized from day zero (Secure SDLC): threat modeling during design, strict validation and sanitization, least-privilege access control (RBAC), security headers, dependency scanning, and defensive code audits before deployment.",
+      "Sharing a brief overview of the scope, target timeline, tech stack, and whether the focus is product engineering or security review helps me respond with concrete next steps right away.",
   },
   {
     question: "How can we collaborate on open source or security research?",
     answer:
-      "You can reach out directly through the contact form or email for responsible disclosure, technical peer reviews, open-source initiatives, or joint research projects.",
+      "Reach out via email or the form above with the repository, research topic, or responsible disclosure context. I welcome technical peer reviews, joint AppSec research, and open-source initiatives.",
   },
 ];
 
@@ -57,7 +57,7 @@ const ContactHub: React.FC = () => {
       {/* Page Header */}
       <div className="text-left mb-12">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/20 bg-primary/5 text-xs font-semibold tracking-wider uppercase mb-3">
-          <FaShieldAlt className="w-3 h-3 text-primary" />
+          <FaEnvelope className="w-3 h-3 text-primary" />
           <span>Get In Touch</span>
         </div>
         <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight font-outfit text-primary">
@@ -204,20 +204,30 @@ const ContactHub: React.FC = () => {
         </div>
       </div>
 
-      {/* Accordion FAQ Section */}
-      <div className="mt-20 pt-12 border-t border-primary/20">
-        <div className="text-left mb-8">
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight font-outfit text-primary">
+      {/* Accordion FAQ Section — Aligned 5:7 Grid */}
+      <section
+        aria-labelledby="contact-faq-heading"
+        className="mt-16 pt-12 border-t border-primary/20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start"
+      >
+        <div className="lg:col-span-5 lg:sticky lg:top-28 text-left">
+          <span className="inline-block text-xs font-bold uppercase tracking-wider opacity-60 font-outfit mb-2">
+            Before You Reach Out
+          </span>
+          <h2
+            id="contact-faq-heading"
+            className="text-2xl sm:text-3xl font-extrabold tracking-tight font-outfit text-primary"
+          >
             Frequently Discussed
           </h2>
-          <p className="text-sm opacity-75 mt-1 font-normal">
-            Quick context on engineering engagements, collaboration, and security practices.
+          <p className="text-sm opacity-75 mt-2 leading-relaxed font-normal max-w-md">
+            Quick answers on availability, engagement scope, and how to get the fastest response.
           </p>
         </div>
 
-        <div className="space-y-4">
+        <div className="lg:col-span-7 space-y-3">
           {faqs.map((faq, index) => {
             const isOpen = openFaq === index;
+            const panelId = `contact-faq-panel-${index}`;
             return (
               <div
                 key={index}
@@ -225,18 +235,23 @@ const ContactHub: React.FC = () => {
               >
                 <button
                   type="button"
+                  aria-expanded={isOpen}
+                  aria-controls={panelId}
                   onClick={() => setOpenFaq(isOpen ? null : index)}
-                  className="w-full p-5 text-left flex items-center justify-between gap-4 font-bold text-base sm:text-lg font-outfit text-primary cursor-pointer hover:bg-primary/5 transition-colors"
+                  className="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-base font-outfit text-primary cursor-pointer hover:bg-primary/5 transition-colors"
                 >
                   <span>{faq.question}</span>
                   <FaChevronDown
-                    className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
+                    className={`w-3.5 h-3.5 shrink-0 transition-transform duration-200 ${
                       isOpen ? "rotate-180" : "rotate-0"
                     }`}
                   />
                 </button>
                 {isOpen && (
-                  <div className="px-5 pb-5 pt-1 text-sm sm:text-base opacity-85 leading-relaxed font-normal border-t border-primary/10">
+                  <div
+                    id={panelId}
+                    className="px-5 pb-4 pt-3 text-sm sm:text-[15px] opacity-85 leading-relaxed font-normal border-t border-primary/10"
+                  >
                     {faq.answer}
                   </div>
                 )}
@@ -244,7 +259,7 @@ const ContactHub: React.FC = () => {
             );
           })}
         </div>
-      </div>
+      </section>
     </div>
   );
 };
