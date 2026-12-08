@@ -76,13 +76,23 @@ const Navbar: React.FC = () => {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 onClick={() => setIsOpen(false)}
-                className={`block px-3.5 py-2.5 rounded-xl text-base font-semibold transition-all ${
+                className={`group block py-2 text-lg tracking-wide transition-colors duration-200 ${
                   active
-                    ? "bg-[#EFEDE9] text-primary shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]"
-                    : "text-secondary/80 hover:text-secondary hover:bg-secondary/10"
+                    ? "text-secondary font-semibold"
+                    : "text-secondary/60 font-medium hover:text-secondary"
                 }`}
               >
-                {item.label}
+                <span className="relative inline-block pb-1">
+                  {item.label}
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-current origin-center transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      active
+                        ? "scale-x-100"
+                        : "scale-x-0 group-hover:scale-x-100"
+                    }`}
+                  />
+                </span>
               </Link>
             );
           })}
@@ -90,7 +100,7 @@ const Navbar: React.FC = () => {
       )}
 
       {/* Desktop Navbar */}
-      <div className="hidden md:flex items-center w-full py-4">
+      <div className="hidden md:flex items-center w-full py-5">
         <div className="flex items-center justify-between w-full max-w-6xl mx-auto px-6 md:px-12">
           {/* Email / Brand */}
           <div className="flex items-center">
@@ -103,25 +113,33 @@ const Navbar: React.FC = () => {
           </div>
 
           {/* Nav links */}
-          <div className="flex items-center gap-2 text-sm font-semibold tracking-wide">
+          <div className="flex items-center gap-8 text-base font-semibold tracking-wide">
             {navItems.map((item) => {
               const active = isActive(item.href);
               const linkClass = active
                 ? scrolling
-                  ? "bg-[#EFEDE9] text-primary shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_2px_8px_rgba(0,0,0,0.3)]"
-                  : "bg-gradient-to-b from-[#2B1A1D] to-[#1D1113] text-secondary shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_2px_6px_-1px_rgba(32,19,21,0.28)]"
+                  ? "text-secondary"
+                  : "text-primary"
                 : scrolling
-                ? "text-secondary/75 hover:text-secondary hover:bg-secondary/10"
-                : "text-primary/75 hover:text-primary hover:bg-primary/5";
+                ? "text-secondary/60 hover:text-secondary"
+                : "text-primary/60 hover:text-primary";
 
               return (
                 <Link
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`px-4 py-1.5 rounded-full transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-current ${linkClass}`}
+                  className={`group relative py-1 transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-current rounded-sm ${linkClass}`}
                 >
                   {item.label}
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-current origin-center transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      active
+                        ? "scale-x-100"
+                        : "scale-x-0 group-hover:scale-x-100"
+                    }`}
+                  />
                 </Link>
               );
             })}
