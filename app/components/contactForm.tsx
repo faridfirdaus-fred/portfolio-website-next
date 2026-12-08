@@ -63,12 +63,12 @@ const ContactForm: React.FC = () => {
   };
 
   return (
-    <div className="w-full rounded-3xl border border-primary/20 bg-[#E5E4E3] p-6 sm:p-8 md:p-10 shadow-sm">
+    <div className="w-full rounded-3xl surface-paper p-6 sm:p-8 md:p-10">
       <div className="mb-6">
         <h2 className="text-2xl font-bold tracking-tight font-outfit text-primary">
           Draft &amp; Send Message
         </h2>
-        <p className="text-sm opacity-75 mt-1 font-normal">
+        <p className="text-sm text-primary/75 mt-1 font-normal">
           Isi form di bawah untuk membuka dan mengisi otomatis di aplikasi email favoritmu (Gmail, Thunderbird, Outlook, Apple Mail).
         </p>
       </div>
@@ -77,7 +77,7 @@ const ContactForm: React.FC = () => {
         <div>
           <label
             htmlFor="name"
-            className="block text-xs font-bold uppercase tracking-wider opacity-70 mb-1 font-outfit"
+            className="block text-xs font-bold uppercase tracking-wider text-primary/75 mb-1.5 font-outfit"
           >
             Nama Lengkap / Instansi <span className="text-red-700">*</span>
           </label>
@@ -89,14 +89,14 @@ const ContactForm: React.FC = () => {
             placeholder="Farid Firdaus"
             value={formData.name}
             onChange={handleChange}
-            className="w-full px-4 py-2.5 rounded-xl border border-primary/25 bg-white/70 text-primary placeholder:opacity-40 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm transition-all"
+            className="w-full px-4 py-2.5 rounded-xl surface-input text-primary placeholder:text-primary/45 focus:outline-none text-sm transition-all"
           />
         </div>
 
         <div>
           <label
             htmlFor="subject"
-            className="block text-xs font-bold uppercase tracking-wider opacity-70 mb-1 font-outfit"
+            className="block text-xs font-bold uppercase tracking-wider text-primary/75 mb-1.5 font-outfit"
           >
             Subjek / Topik
           </label>
@@ -107,14 +107,14 @@ const ContactForm: React.FC = () => {
             placeholder="Diskusi Proyek / Tawaran Kolaborasi AppSec"
             value={formData.subject}
             onChange={handleChange}
-            className="w-full px-4 py-2.5 rounded-xl border border-primary/25 bg-white/70 text-primary placeholder:opacity-40 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm transition-all"
+            className="w-full px-4 py-2.5 rounded-xl surface-input text-primary placeholder:text-primary/45 focus:outline-none text-sm transition-all"
           />
         </div>
 
         <div>
           <label
             htmlFor="message"
-            className="block text-xs font-bold uppercase tracking-wider opacity-70 mb-1 font-outfit"
+            className="block text-xs font-bold uppercase tracking-wider text-primary/75 mb-1.5 font-outfit"
           >
             Pesan <span className="text-red-700">*</span>
           </label>
@@ -126,7 +126,7 @@ const ContactForm: React.FC = () => {
             placeholder="Tuliskan detail kebutuhan, proyek, atau pesan kamu di sini..."
             value={formData.message}
             onChange={handleChange}
-            className="w-full px-4 py-2.5 rounded-xl border border-primary/25 bg-white/70 text-primary placeholder:opacity-40 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm transition-all resize-y"
+            className="w-full px-4 py-2.5 rounded-xl surface-input text-primary placeholder:text-primary/45 focus:outline-none text-sm transition-all resize-y"
           />
         </div>
 
@@ -142,7 +142,7 @@ const ContactForm: React.FC = () => {
 
       {/* Alternative dispatch links & copied status */}
       {dispatched && (
-        <div className="mt-5 p-4 rounded-2xl bg-white/80 border border-primary/20 space-y-3">
+        <div className="mt-5 p-4 rounded-2xl surface-well space-y-3">
           <p className="text-xs sm:text-sm font-semibold text-primary">
             Aplikasi email default kamu sedang dibuka dengan subjek dan format pesan terisi otomatis!
           </p>

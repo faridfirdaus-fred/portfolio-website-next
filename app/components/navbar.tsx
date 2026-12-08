@@ -29,8 +29,8 @@ const Navbar: React.FC = () => {
   }, []);
 
   const navClasses = scrolling
-    ? "bg-primary text-secondary shadow-md border-b border-primary/20"
-    : "bg-[#E5E4E3]/85 text-primary backdrop-blur-md border-b border-primary/10";
+    ? "bg-primary text-secondary shadow-[inset_0_-1px_0_rgba(229,228,227,0.1),0_10px_28px_-12px_rgba(32,19,21,0.45)] border-b border-primary/20"
+    : "bg-[#E5E4E3]/88 text-primary backdrop-blur-md border-b border-primary/12 shadow-[inset_0_-1px_0_rgba(255,255,255,0.5)]";
 
   return (
     <nav

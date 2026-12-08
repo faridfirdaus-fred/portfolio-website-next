@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import React from "react";
 import {
@@ -13,26 +13,26 @@ import { useAnimate } from "framer-motion";
 
 export const ClipPathLink = () => {
   return (
-    <div className="bg-secondary md:mt-24 py-12">
+    <section className="w-full py-20 md:py-28">
       <div className="w-full max-w-6xl mx-auto px-6 md:px-12">
-        <div className="text-center mb-8">
-          <p className="text-xs uppercase tracking-widest font-bold opacity-60 mb-1">
-            Network &amp; Profiles
-          </p>
-          <h2 className="text-3xl font-extrabold tracking-tight font-outfit">
+        <div className="text-center mb-10">
+          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-outfit text-primary">
             Social &amp; Channels
           </h2>
+          <p className="mt-2 text-sm sm:text-base text-primary/70">
+            Direct network, repositories, and verified profiles.
+          </p>
         </div>
         <ClipPathLinks />
       </div>
-    </div>
+    </section>
   );
 };
 
 const ClipPathLinks = () => {
   return (
-    <div className="divide-y divide-primary border border-primary bg-secondary shadow-sm">
-      <div className="grid grid-cols-2 divide-x divide-primary">
+    <div className="rounded-2xl overflow-hidden surface-paper divide-y divide-primary/15">
+      <div className="grid grid-cols-2 divide-x divide-primary/15">
         <LinkBox
           Icon={FaEnvelope}
           target="_blank"
@@ -48,7 +48,7 @@ const ClipPathLinks = () => {
           label="Farid Firdaus on GitHub"
         />
       </div>
-      <div className="grid grid-cols-3 divide-x divide-primary">
+      <div className="grid grid-cols-3 divide-x divide-primary/15">
         <LinkBox
           target="_blank"
           rel="noopener noreferrer"
@@ -71,7 +71,7 @@ const ClipPathLinks = () => {
           label="Farid Firdaus on Instagram"
         />
       </div>
-      <div className="grid grid-cols-2 divide-x divide-primary">
+      <div className="grid grid-cols-2 divide-x divide-primary/15">
         <LinkBox
           target="_blank"
           rel="noopener noreferrer"
@@ -185,7 +185,7 @@ const LinkBox: React.FC<LinkBoxProps> = ({ Icon, href, target, rel, label }) => 
       onMouseLeave={(e) => {
         handleMouseLeave(e);
       }}
-      className="relative grid w-full place-content-center h-28 md:h-36 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-inset"
+      className="relative grid w-full place-content-center h-28 md:h-36 text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset"
     >
       <Icon className="text-xl sm:text-3xl lg:text-4xl" />
 
@@ -194,7 +194,7 @@ const LinkBox: React.FC<LinkBoxProps> = ({ Icon, href, target, rel, label }) => 
         style={{
           clipPath: BOTTOM_RIGHT_CLIP,
         }}
-        className="absolute inset-0 grid place-content-center bg-neutral-900 text-white"
+        className="absolute inset-0 grid place-content-center bg-primary text-secondary"
       >
         <Icon className="text-xl sm:text-3xl md:text-4xl" />
       </div>

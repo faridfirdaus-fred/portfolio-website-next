@@ -30,16 +30,16 @@ const Button: React.FC<ButtonProps> = ({
   "aria-label": ariaLabel,
 }) => {
   const baseClasses =
-    "inline-flex items-center justify-center font-semibold rounded-full px-5 py-2.5 text-base tracking-wide transition-all duration-150 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed select-none";
+    "inline-flex items-center justify-center font-semibold rounded-full px-5 py-2.5 text-base tracking-wide transition-all duration-150 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-secondary";
 
   const variantClasses = {
     primary:
-      "bg-primary text-secondary border border-primary/20 shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] active:shadow-inner",
+      "bg-gradient-to-b from-[#2B1A1D] to-[#1D1113] text-secondary border border-primary/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_2px_6px_-1px_rgba(32,19,21,0.28),0_1px_2px_rgba(32,19,21,0.2)] hover:from-[#331F23] hover:to-[#201315] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_8px_18px_-6px_rgba(32,19,21,0.36)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.985] active:shadow-[inset_0_2px_4px_rgba(0,0,0,0.4)]",
     secondary:
-      "bg-secondary text-primary border-2 border-primary hover:bg-primary hover:text-secondary shadow-sm hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]",
+      "bg-gradient-to-b from-[#F4F2EE] to-[#EAE7E2] text-primary border border-primary/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_1px_3px_rgba(32,19,21,0.08)] hover:border-primary hover:from-[#2B1A1D] hover:to-[#1D1113] hover:text-secondary hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_6px_16px_-6px_rgba(32,19,21,0.3)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.985]",
     outline:
-      "bg-transparent text-primary border border-primary/40 hover:border-primary hover:bg-primary/5 active:scale-[0.98]",
-    red: "bg-red-600 text-white hover:bg-red-700 shadow-sm hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]",
+      "bg-transparent text-primary border border-primary/35 hover:border-primary hover:bg-primary/5 active:scale-[0.985]",
+    red: "bg-red-700 text-white border border-red-800/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_2px_6px_rgba(127,29,29,0.25)] hover:bg-red-800 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.985]",
   }[variant];
 
   const combinedClasses = `${baseClasses} ${variantClasses} ${className}`;

@@ -11,9 +11,15 @@ export default {
         foreground: "var(--foreground)",
         primary: "#201315",
         secondary: "#E5E4E3",
+        surface: {
+          recessed: "var(--surface-recessed)",
+          canvas: "var(--surface-canvas)",
+          elevated: "var(--surface-elevated)",
+          input: "var(--surface-input)",
+        },
       },
       fontFamily: {
-        outfit: ['"Outfit"', "sans-serif"], // Add the Outfit font here
+        outfit: ['"Outfit"', "sans-serif"],
       },
       keyframes: {
         fadeIn: {

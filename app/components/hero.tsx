@@ -10,91 +10,118 @@ const Hero = () => {
   const isInView = useInView(ref, { once: true, amount: 0.1 });
 
   return (
-    <div
+    <section
       ref={ref}
-      className="w-full min-h-[90vh] md:min-h-screen pt-24 pb-12 flex flex-col md:flex-row items-center justify-center mx-auto max-w-6xl px-6 md:px-12"
+      className="relative w-full overflow-hidden border-b border-primary/10"
     >
-      {/* Left intro column */}
-      <motion.div
-        className="w-full md:w-3/5 flex flex-col items-start text-left z-10"
-        initial={{ opacity: 0, y: 24 }}
-        animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
-        transition={{ duration: 0.35, ease: "easeOut" }}
-      >
-        <div className="inline-flex items-center px-3 py-1 rounded-full border border-primary/20 bg-primary/5 text-xs font-semibold tracking-wider uppercase mb-3">
-          <span>Available for Roles &amp; AppSec Research</span>
-        </div>
+      {/* Subtle architectural hairline grid with radial fade */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-tech-grid opacity-80"
+      />
 
-        <p className="text-xl md:text-2xl font-bold opacity-75 font-outfit">
-          Hi, I am
-        </p>
-        <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mt-1 font-outfit text-primary">
-          Farid Firdaus
-        </h1>
-        <p className="mt-2 text-lg sm:text-xl md:text-2xl font-semibold opacity-90 text-primary">
-          Software Engineer | Application Security
-        </p>
-        <p className="mt-4 text-base md:text-lg font-normal leading-relaxed opacity-85 max-w-xl">
-          Focusing on robust backend engineering, resilient fullstack systems, and web application security (AppSec). Engineering dependable digital infrastructure with defensive security and OWASP principles baked in.
-        </p>
-
-        {/* Action Buttons */}
-        <div className="flex flex-wrap items-center gap-3 mt-6">
-          <Button href="/contact" variant="primary">
-            Get in Touch
-          </Button>
-          <Button
-            href="/cv/farid_firdaus_cv_english.pdf"
-            variant="secondary"
-            download="farid_firdaus_cv_english.pdf"
-          >
-            CV (EN)
-          </Button>
-          <Button
-            href="/cv/farid_firdaus_cv_indonesia.pdf"
-            variant="secondary"
-            download="farid_firdaus_cv_indonesia.pdf"
-          >
-            CV (ID)
-          </Button>
-        </div>
-      </motion.div>
-
-      {/* Right portrait column */}
-      <motion.div
-        className="w-full md:w-2/5 flex justify-center items-center relative mt-12 md:mt-0"
-        initial={{ opacity: 0, scale: 0.95 }}
-        animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.95 }}
-        transition={{ duration: 0.35, ease: "easeOut", delay: 0.1 }}
-      >
-        <div className="relative w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80">
-          {/* Subtle decorative blob background */}
-          <svg
-            viewBox="0 0 200 200"
-            xmlns="http://www.w3.org/2000/svg"
-            className="absolute -top-4 -left-4 w-full h-full scale-125 z-0 opacity-15"
-          >
-            <path
-              fill="#201315"
-              d="M52.9,-54.9C67.3,-50.9,77.1,-33.1,73.8,-18C70.6,-2.9,54.3,9.6,44.9,26C35.5,42.4,32.9,62.7,23.6,67C14.4,71.3,-1.5,59.4,-12.2,48.9C-22.9,38.3,-28.5,29,-32.7,19.8C-36.8,10.6,-39.5,1.6,-43.1,-12.7C-46.6,-27,-51,-46.5,-44,-51.9C-37,-57.3,-18.5,-48.5,0.4,-48.9C19.2,-49.4,38.4,-59,52.9,-54.9Z"
-              transform="translate(100 100)"
-            />
-          </svg>
-
-          {/* WebP Portrait */}
-          <div className="relative z-10 w-full h-full rounded-3xl overflow-hidden border-2 border-primary/20 shadow-2xl bg-primary/10">
-            <Image
-              src="/faridhero.webp"
-              alt="Farid Firdaus | Software Engineer &amp; Application Security"
-              fill
-              priority
-              sizes="(max-width: 768px) 256px, 320px"
-              className="object-cover object-top hover:scale-105 transition-transform duration-500"
-            />
+      <div className="relative z-10 w-full min-h-[90vh] md:min-h-screen pt-24 pb-16 flex flex-col md:flex-row items-center justify-center mx-auto max-w-6xl px-6 md:px-12 gap-12 md:gap-10">
+        {/* Left intro column */}
+        <motion.div
+          className="w-full md:w-3/5 flex flex-col items-start text-left"
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full surface-well text-xs font-semibold tracking-wider uppercase text-primary/90 mb-5">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-700" />
+            </span>
+            <span>Available for Roles &amp; AppSec Research</span>
           </div>
-        </div>
-      </motion.div>
-    </div>
+
+          <p className="text-xl md:text-2xl font-bold text-primary/70 font-outfit">
+            Hi, I am
+          </p>
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mt-1 font-outfit text-primary">
+            Farid Firdaus
+          </h1>
+          <p className="mt-2.5 text-lg sm:text-xl md:text-2xl font-semibold text-primary/90">
+            Software Engineer | Application Security
+          </p>
+          <p className="mt-4 text-base md:text-lg font-normal leading-relaxed text-primary/80 max-w-xl">
+            Focusing on robust backend engineering, resilient fullstack systems, and web application security (AppSec). Engineering dependable digital infrastructure with defensive security and OWASP principles baked in.
+          </p>
+
+          <div className="w-full max-w-xl border-t border-primary/15 my-6" />
+
+          {/* Action Buttons */}
+          <div className="flex flex-wrap items-center gap-3">
+            <Button href="/contact" variant="primary">
+              Get in Touch
+            </Button>
+            <Button
+              href="/cv/farid_firdaus_cv_english.pdf"
+              variant="secondary"
+              download="farid_firdaus_cv_english.pdf"
+            >
+              CV (EN)
+            </Button>
+            <Button
+              href="/cv/farid_firdaus_cv_indonesia.pdf"
+              variant="secondary"
+              download="farid_firdaus_cv_indonesia.pdf"
+            >
+              CV (ID)
+            </Button>
+          </div>
+        </motion.div>
+
+        {/* Right portrait column — Tactile Archival Paper Mat */}
+        <motion.div
+          className="w-full md:w-2/5 flex justify-center items-center relative"
+          initial={{ opacity: 0, scale: 0.96 }}
+          animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.96 }}
+          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1], delay: 0.08 }}
+        >
+          <div className="relative w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80">
+            {/* Recessed architectural offset backing sheet */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 translate-x-3 translate-y-3 rounded-3xl surface-well"
+            />
+
+            {/* Precision hairline corner registration ticks */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-2.5 -left-2.5 w-4 h-4 border-t border-l border-primary/40"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-2.5 -right-2.5 w-4 h-4 border-t border-r border-primary/40"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-5 -left-2.5 w-4 h-4 border-b border-l border-primary/40"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-5 -right-5 w-4 h-4 border-b border-r border-primary/40"
+            />
+
+            {/* Elevated paper mat framing the portrait */}
+            <div className="relative z-10 w-full h-full rounded-3xl p-2 surface-paper shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_18px_40px_-18px_rgba(32,19,21,0.34)]">
+              <div className="relative w-full h-full rounded-[1.1rem] overflow-hidden border border-primary/15 bg-surface-recessed">
+                <Image
+                  src="/faridhero.webp"
+                  alt="Farid Firdaus | Software Engineer & Application Security"
+                  fill
+                  priority
+                  sizes="(max-width: 768px) 256px, 320px"
+                  className="object-cover object-top hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+            </div>
+          </div>
+        </motion.div>
+      </div>
+    </section>
   );
 };
 

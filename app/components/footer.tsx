@@ -13,7 +13,7 @@ import { FaXTwitter } from "react-icons/fa6";
 
 const Footer: React.FC = () => {
   return (
-    <footer className="bg-primary py-14 text-secondary/90 md:mt-32 border-t border-primary/20">
+    <footer className="bg-espresso-band py-16 text-secondary/90 md:mt-20">
       <div className="w-full max-w-6xl mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-3">
         {/* First Section */}

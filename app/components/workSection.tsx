@@ -227,15 +227,15 @@ const WorkSection: React.FC = () => {
   return (
     <section id="work" className="w-full max-w-6xl mx-auto px-6 md:px-12 py-8">
       {/* Header */}
-      <div className="text-left mb-12">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/20 bg-primary/5 text-xs font-semibold tracking-wider uppercase mb-3">
+      <div className="text-left mb-10 pb-8 border-b border-primary/15">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full surface-well text-xs font-semibold tracking-wider uppercase text-primary/90 mb-4">
           <FaCode className="w-3 h-3 text-primary" />
           <span>Software Engineering, Systems &amp; Application Security</span>
         </div>
         <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight font-outfit text-primary">
           Engineered for Resilience &amp; Scale
         </h1>
-        <p className="mt-3 text-base sm:text-lg opacity-80 max-w-2xl font-normal leading-relaxed">
+        <p className="mt-3 text-base sm:text-lg text-primary/80 max-w-2xl font-normal leading-relaxed">
           A showcase of production fullstack applications, multi-tenant cloud platforms, systems engineering, and application security research.
         </p>
 
@@ -249,8 +249,8 @@ const WorkSection: React.FC = () => {
                 onClick={() => setActiveFilter(filter.key)}
                 className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold tracking-wide transition-all duration-150 cursor-pointer ${
                   isActive
-                    ? "bg-primary text-secondary shadow-sm"
-                    : "bg-secondary text-primary border border-primary/25 hover:border-primary hover:bg-primary/5"
+                    ? "bg-gradient-to-b from-[#2B1A1D] to-[#1D1113] text-secondary border border-primary/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_2px_6px_-1px_rgba(32,19,21,0.28)]"
+                    : "surface-paper text-primary hover:border-primary/35 hover:-translate-y-0.5"
                 }`}
               >
                 {filter.label}
@@ -274,28 +274,30 @@ const WorkSection: React.FC = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.98 }}
               transition={{ duration: 0.2 }}
-              className="group flex flex-col justify-between rounded-2xl border border-primary/20 bg-[#E5E4E3] p-5 sm:p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-200"
+              className="group flex flex-col justify-between rounded-2xl surface-paper surface-paper-interactive p-5 sm:p-6 hover:-translate-y-1"
             >
               <div>
                 {/* Visual Preview / Architecture Banner */}
                 {project.image ? (
-                  <div className="relative w-full aspect-[16/9] rounded-xl overflow-hidden border border-primary/15 bg-primary/5 mb-5">
-                    <Image
-                      src={project.image}
-                      alt={project.title}
-                      fill
-                      priority={index < 3}
-                      quality={80}
-                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 360px"
-                      className="object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
+                  <div className="relative w-full aspect-[16/9] rounded-xl overflow-hidden surface-well p-1 mb-5">
+                    <div className="relative w-full h-full rounded-[0.55rem] overflow-hidden border border-primary/10">
+                      <Image
+                        src={project.image}
+                        alt={project.title}
+                        fill
+                        priority={index < 3}
+                        quality={80}
+                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 360px"
+                        className="object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                    </div>
                   </div>
                 ) : (
-                  <div className="relative w-full aspect-[16/9] rounded-xl border border-primary/15 bg-primary/5 p-5 mb-5 flex flex-col justify-center items-start">
-                    <div className="p-2.5 rounded-xl bg-primary text-secondary mb-2">
+                  <div className="relative w-full aspect-[16/9] rounded-xl surface-well p-5 mb-5 flex flex-col justify-center items-start">
+                    <div className="p-2.5 rounded-xl bg-primary text-secondary mb-2 shadow-sm">
                       {getCategoryIcon(project.category)}
                     </div>
-                    <span className="text-[11px] font-mono font-bold tracking-wider opacity-60">
+                    <span className="text-[11px] font-mono font-bold tracking-wider text-primary/65">
                       SYSTEM SPECIFICATION &amp; ARCHITECTURE
                     </span>
                   </div>
@@ -303,11 +305,11 @@ const WorkSection: React.FC = () => {
 
                 {/* Badge & Meta */}
                 <div className="flex items-center justify-between gap-2 mb-2.5">
-                  <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-primary/10 text-primary border border-primary/20 truncate">
+                  <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#E1DED9] text-primary border border-primary/15 truncate">
                     {project.badge}
                   </span>
                   {project.isPrivate && (
-                    <span className="inline-flex items-center gap-1 text-[10px] font-mono font-semibold opacity-60 uppercase shrink-0">
+                    <span className="inline-flex items-center gap-1 text-[10px] font-mono font-semibold text-primary/65 uppercase shrink-0">
                       <FaLock className="w-2.5 h-2.5" />
                       <span>Proprietary</span>
                     </span>
@@ -318,7 +320,7 @@ const WorkSection: React.FC = () => {
                   {project.title}
                 </h2>
 
-                <p className="text-sm opacity-80 leading-relaxed mb-5 font-normal">
+                <p className="text-sm text-primary/80 leading-relaxed mb-5 font-normal">
                   {project.description}
                 </p>
               </div>
@@ -329,7 +331,7 @@ const WorkSection: React.FC = () => {
                   {project.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-primary/5 text-primary/80 border border-primary/10"
+                      className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#E2DFDA] text-primary/85 border border-primary/10"
                     >
                       {tag}
                     </span>
@@ -343,7 +345,7 @@ const WorkSection: React.FC = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`View live site or deployment of ${project.title}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:opacity-75 transition-opacity py-1.5 px-2.5 rounded-lg border border-primary/20 bg-primary/5"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-secondary bg-gradient-to-b from-[#2B1A1D] to-[#1D1113] hover:opacity-90 transition-all py-1.5 px-3 rounded-lg border border-primary/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_1px_3px_rgba(32,19,21,0.2)]"
                     >
                       <FaExternalLinkAlt className="w-3 h-3" />
                       <span>{project.isPrivate ? "Live Platform" : "Live Demo"}</span>
@@ -357,7 +359,7 @@ const WorkSection: React.FC = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`View source code of ${project.title} on GitHub`}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:opacity-75 transition-opacity py-1.5 px-2.5 rounded-lg border border-primary/20 hover:bg-primary/5"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary bg-[#F6F4F0] hover:bg-primary hover:text-secondary transition-all py-1.5 px-3 rounded-lg border border-primary/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]"
                     >
                       <FaGithub className="w-3.5 h-3.5" />
                       <span>Source Code</span>
@@ -365,7 +367,7 @@ const WorkSection: React.FC = () => {
                   )}
 
                   {project.isPrivate && (
-                    <span className="text-[11px] font-mono opacity-50 ml-auto">
+                    <span className="text-[11px] font-mono text-primary/55 ml-auto">
                       Private Repo
                     </span>
                   )}
