@@ -128,6 +128,7 @@ export const projects: Project[] = [
     tags: ["Next.js", "Drizzle ORM", "Neon Postgres", "Cloudflare Workers", "TypeScript"],
     image: "/projects/baren-platform.webp",
     githubUrl: "https://github.com/faridfirdaus-fred/baren",
+    liveUrl: "https://baren.fdiraf77.workers.dev",
     isPrivate: false,
   },
   {
