@@ -69,9 +69,9 @@ const ContactHub: React.FC = () => {
       </div>
 
       {/* Main 2-Column Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
         {/* Left Column: Direct Info & Social Grid (5 Cols) */}
-        <div className="lg:col-span-5 space-y-6">
+        <div className="lg:col-span-5 flex flex-col gap-6">
           {/* Quick Contact Card */}
           <div className="rounded-3xl surface-paper p-6 sm:p-8">
             <h2 className="text-xl font-bold tracking-tight font-outfit text-primary mb-4">
@@ -199,7 +199,7 @@ const ContactHub: React.FC = () => {
         </div>
 
         {/* Right Column: Contact Form (7 Cols) */}
-        <div className="lg:col-span-7">
+        <div className="lg:col-span-7 flex">
           <ContactForm />
         </div>
       </div>

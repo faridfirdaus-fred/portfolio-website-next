@@ -63,7 +63,7 @@ const ContactForm: React.FC = () => {
   };
 
   return (
-    <div className="w-full rounded-3xl surface-paper p-6 sm:p-8 md:p-10">
+    <div className="w-full h-full rounded-3xl surface-paper p-6 sm:p-8 md:p-10 flex flex-col">
       <div className="mb-6">
         <h2 className="text-2xl font-bold tracking-tight font-outfit text-primary">
           Draft &amp; Send Message
@@ -73,7 +73,7 @@ const ContactForm: React.FC = () => {
         </p>
       </div>
 
-      <form className="space-y-4" onSubmit={handleSubmit}>
+      <form className="flex-1 flex flex-col gap-4" onSubmit={handleSubmit}>
         <div>
           <label
             htmlFor="name"
@@ -111,7 +111,7 @@ const ContactForm: React.FC = () => {
           />
         </div>
 
-        <div>
+        <div className="flex-1 flex flex-col">
           <label
             htmlFor="message"
             className="block text-xs font-bold uppercase tracking-wider text-primary/75 mb-1.5 font-outfit"
@@ -126,7 +126,7 @@ const ContactForm: React.FC = () => {
             placeholder="Tuliskan detail kebutuhan, proyek, atau pesan kamu di sini..."
             value={formData.message}
             onChange={handleChange}
-            className="w-full px-4 py-2.5 rounded-xl surface-input text-primary placeholder:text-primary/45 focus:outline-none text-sm transition-all resize-y"
+            className="w-full flex-1 min-h-[120px] px-4 py-2.5 rounded-xl surface-input text-primary placeholder:text-primary/45 focus:outline-none text-sm transition-all resize-y"
           />
         </div>
 
