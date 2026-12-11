@@ -132,6 +132,18 @@ export const projects: Project[] = [
     isPrivate: false,
   },
   {
+    id: "telegram-assistant-bot",
+    title: "Telegram Personal Productivity & Finance Bot",
+    category: "software-engineering",
+    badge: "AI Assistant & Automation",
+    description:
+      "Self-hosted Telegram productivity assistant built with Python and SQLite. Combines fast Indonesian shorthand parsing with multi-provider LLM intent routing (Groq, OpenRouter, Gemini) for expense tracking, WIB reminders, interactive to-dos, tagged notes, and one-click CSV/DB backups.",
+    tags: ["Python", "SQLite", "Telegram Bot API", "LLM Integration", "Docker", "Automation"],
+    image: "/projects/telegram-assistant-bot.webp",
+    githubUrl: "https://github.com/faridfirdaus-fred/telegram-assistant-bot",
+    isPrivate: false,
+  },
+  {
     id: "hybrid-computing-analyzer",
     title: "Distributed Hybrid Computing Performance Analyzer",
     category: "software-engineering",
