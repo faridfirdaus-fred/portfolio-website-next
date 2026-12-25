@@ -2,12 +2,16 @@
 
 import React, { useRef } from "react";
 import Image from "next/image";
-import { motion, useInView } from "framer-motion";
+import Link from "next/link";
+import { motion, useInView, useReducedMotion } from "framer-motion";
+import { FaArrowRight } from "react-icons/fa";
 import Button from "./button";
+import { heroStats, siteConfig } from "@/data/profile";
 
 const Hero = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.1 });
+  const shouldReduceMotion = useReducedMotion();
 
   return (
     <section
@@ -24,61 +28,89 @@ const Hero = () => {
         {/* Left intro column */}
         <motion.div
           className="w-full md:w-3/5 flex flex-col items-start text-left"
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+          animate={
+            shouldReduceMotion
+              ? undefined
+              : isInView
+              ? { opacity: 1, y: 0 }
+              : { opacity: 0, y: 20 }
+          }
+          transition={
+            shouldReduceMotion
+              ? undefined
+              : { duration: 0.35, ease: [0.22, 1, 0.36, 1] }
+          }
         >
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full surface-well text-xs font-semibold tracking-wider uppercase text-primary/90 mb-5">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-700" />
-            </span>
-            <span>Available for Roles &amp; AppSec Research</span>
+            <span>Open to full-time &amp; contract roles · Remote (UTC+7)</span>
           </div>
 
-          <p className="text-xl md:text-2xl font-bold text-primary/70 font-outfit">
-            Hi, I am
+          <p className="text-xs md:text-sm font-bold uppercase tracking-[0.18em] text-primary/60 font-outfit mb-3">
+            Farid Firdaus · Software Engineer &amp; Application Security
           </p>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mt-1 font-outfit text-primary">
-            Farid Firdaus
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mt-1 font-outfit text-primary max-w-2xl">
+            I build backend &amp; security systems that protect revenue.
           </h1>
-          <p className="mt-2.5 text-lg sm:text-xl md:text-2xl font-semibold text-primary/90">
-            Software Engineer | Application Security
-          </p>
           <p className="mt-4 text-base md:text-lg font-normal leading-relaxed text-primary/80 max-w-xl">
-            Focusing on robust backend engineering, resilient fullstack systems, and web application security (AppSec). Engineering dependable digital infrastructure with defensive security and OWASP principles baked in.
+            Software engineer with hands-on experience building
+            multi-tenant ticketing, cloud platforms, and an early-stage live
+            SaaS product. I harden systems across data, access control, and
+            delivery so they stay reliable when business depends on them.
           </p>
 
-          <div className="w-full max-w-xl border-t border-primary/15 my-6" />
+          {/* Proof stats */}
+          <div className="w-full max-w-xl grid grid-cols-3 gap-3 mt-7 pt-6 border-t border-primary/15">
+            {heroStats.map((stat) => (
+              <div key={stat.label}>
+                <div className="text-2xl sm:text-3xl font-extrabold tracking-tight font-outfit text-primary">
+                  {stat.value}
+                </div>
+                <div className="text-[11px] sm:text-xs font-semibold uppercase tracking-wide text-primary/65 mt-1 leading-snug">
+                  {stat.label}
+                </div>
+              </div>
+            ))}
+          </div>
 
           {/* Action Buttons */}
-          <div className="flex flex-wrap items-center gap-3">
-            <Button href="/contact" variant="primary">
-              Get in Touch
-            </Button>
+          <div className="flex flex-wrap items-center gap-3 mt-7">
             <Button
-              href="/cv/farid_firdaus_cv_english.pdf"
-              variant="secondary"
+              href={siteConfig.cv.en}
+              variant="primary"
               download="farid_firdaus_cv_english.pdf"
             >
-              CV (EN)
+              Download CV
             </Button>
-            <Button
-              href="/cv/farid_firdaus_cv_indonesia.pdf"
-              variant="secondary"
-              download="farid_firdaus_cv_indonesia.pdf"
+            <Button href="/work" variant="secondary">
+              View Selected Work
+            </Button>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary/80 hover:text-primary transition-colors"
             >
-              CV (ID)
-            </Button>
+              <span>Get in touch</span>
+              <FaArrowRight className="w-3 h-3" aria-hidden="true" />
+            </Link>
           </div>
         </motion.div>
 
         {/* Right portrait column — Tactile Archival Paper Mat */}
         <motion.div
           className="w-full md:w-2/5 flex justify-center items-center relative"
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.96 }}
-          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1], delay: 0.08 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.96 }}
+          animate={
+            shouldReduceMotion
+              ? undefined
+              : isInView
+              ? { opacity: 1, scale: 1 }
+              : { opacity: 0, scale: 0.96 }
+          }
+          transition={
+            shouldReduceMotion
+              ? undefined
+              : { duration: 0.35, ease: [0.22, 1, 0.36, 1], delay: 0.08 }
+          }
         >
           <div className="relative w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80">
             {/* Recessed architectural offset backing sheet */}

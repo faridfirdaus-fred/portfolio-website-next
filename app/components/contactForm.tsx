@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Button from "./button";
 import { FaEnvelope, FaExternalLinkAlt, FaCopy, FaCheck } from "react-icons/fa";
+import { siteConfig } from "@/data/profile";
 
 const ContactForm: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -13,7 +14,7 @@ const ContactForm: React.FC = () => {
   const [copied, setCopied] = useState(false);
   const [dispatched, setDispatched] = useState(false);
 
-  const recipientEmail = "faridfirdaus.mail@gmail.com";
+  const recipientEmail = siteConfig.email;
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -69,7 +70,9 @@ const ContactForm: React.FC = () => {
           Draft &amp; Send Message
         </h2>
         <p className="text-sm text-primary/75 mt-1 font-normal">
-          Isi form di bawah untuk membuka dan mengisi otomatis di aplikasi email favoritmu (Gmail, Thunderbird, Outlook, Apple Mail).
+          Fill in the form below to open your default email app (Gmail,
+          Thunderbird, Outlook, Apple Mail) with the subject and message
+          pre-filled. Nothing is sent through a third-party form service.
         </p>
       </div>
 
@@ -79,17 +82,18 @@ const ContactForm: React.FC = () => {
             htmlFor="name"
             className="block text-xs font-bold uppercase tracking-wider text-primary/75 mb-1.5 font-outfit"
           >
-            Nama Lengkap / Instansi <span className="text-red-700">*</span>
+            Name / Organization <span className="text-red-700">*</span>
           </label>
           <input
             type="text"
             id="name"
             name="name"
             required
-            placeholder="Farid Firdaus"
+            autoComplete="name"
+            placeholder="Your name or company"
             value={formData.name}
             onChange={handleChange}
-            className="w-full px-4 py-2.5 rounded-xl surface-input text-primary placeholder:text-primary/45 focus:outline-none text-sm transition-all"
+            className="w-full px-4 py-2.5 rounded-xl surface-input text-primary placeholder:text-primary/45 focus:outline-none text-base sm:text-sm transition-all"
           />
         </div>
 
@@ -98,16 +102,16 @@ const ContactForm: React.FC = () => {
             htmlFor="subject"
             className="block text-xs font-bold uppercase tracking-wider text-primary/75 mb-1.5 font-outfit"
           >
-            Subjek / Topik
+            Subject / Topic
           </label>
           <input
             type="text"
             id="subject"
             name="subject"
-            placeholder="Diskusi Proyek / Tawaran Kolaborasi AppSec"
+            placeholder="Role opportunity / Backend project / AppSec review"
             value={formData.subject}
             onChange={handleChange}
-            className="w-full px-4 py-2.5 rounded-xl surface-input text-primary placeholder:text-primary/45 focus:outline-none text-sm transition-all"
+            className="w-full px-4 py-2.5 rounded-xl surface-input text-primary placeholder:text-primary/45 focus:outline-none text-base sm:text-sm transition-all"
           />
         </div>
 
@@ -116,17 +120,17 @@ const ContactForm: React.FC = () => {
             htmlFor="message"
             className="block text-xs font-bold uppercase tracking-wider text-primary/75 mb-1.5 font-outfit"
           >
-            Pesan <span className="text-red-700">*</span>
+            Message <span className="text-red-700">*</span>
           </label>
           <textarea
             id="message"
             name="message"
             rows={5}
             required
-            placeholder="Tuliskan detail kebutuhan, proyek, atau pesan kamu di sini..."
+            placeholder="Share the scope, timeline, role, or technical context..."
             value={formData.message}
             onChange={handleChange}
-            className="w-full flex-1 min-h-[120px] px-4 py-2.5 rounded-xl surface-input text-primary placeholder:text-primary/45 focus:outline-none text-sm transition-all resize-y"
+            className="w-full flex-1 min-h-[120px] px-4 py-2.5 rounded-xl surface-input text-primary placeholder:text-primary/45 focus:outline-none text-base sm:text-sm transition-all resize-y"
           />
         </div>
 
@@ -135,19 +139,25 @@ const ContactForm: React.FC = () => {
           variant="primary"
           className="w-full mt-2 py-3 text-base flex items-center justify-center gap-2"
         >
-          <FaEnvelope className="w-4 h-4" />
-          <span>Buka &amp; Kirim di Aplikasi Email</span>
+          <FaEnvelope className="w-4 h-4" aria-hidden="true" />
+          <span>Open &amp; Send in Email App</span>
         </Button>
       </form>
 
       {/* Alternative dispatch links & copied status */}
       {dispatched && (
-        <div className="mt-5 p-4 rounded-2xl surface-well space-y-3">
+        <div
+          className="mt-5 p-4 rounded-2xl surface-well space-y-3"
+          role="status"
+          aria-live="polite"
+        >
           <p className="text-xs sm:text-sm font-semibold text-primary">
-            Aplikasi email default kamu sedang dibuka dengan subjek dan format pesan terisi otomatis!
+            Your default email app is opening with the subject and message
+            pre-filled.
           </p>
           <p className="text-xs opacity-75">
-            Jika aplikasi email lokal belum terpasang atau tidak terbuka, kamu bisa langsung buka di Web Gmail atau salin teks pesan:
+            If no local email app is configured or nothing opens, use Gmail in
+            the browser or copy the full message:
           </p>
           <div className="flex flex-wrap items-center gap-2 pt-1">
             <a
@@ -156,8 +166,8 @@ const ContactForm: React.FC = () => {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-primary text-secondary hover:opacity-90 transition-opacity"
             >
-              <FaExternalLinkAlt className="w-3 h-3" />
-              <span>Buka di Web Gmail</span>
+              <FaExternalLinkAlt className="w-3 h-3" aria-hidden="true" />
+              <span>Open in Web Gmail</span>
             </a>
             <button
               type="button"
@@ -166,13 +176,13 @@ const ContactForm: React.FC = () => {
             >
               {copied ? (
                 <>
-                  <FaCheck className="w-3 h-3 text-emerald-600" />
-                  <span>Tersalin!</span>
+                  <FaCheck className="w-3 h-3 text-emerald-600" aria-hidden="true" />
+                  <span>Copied!</span>
                 </>
               ) : (
                 <>
-                  <FaCopy className="w-3 h-3" />
-                  <span>Salin Teks Lengkap</span>
+                  <FaCopy className="w-3 h-3" aria-hidden="true" />
+                  <span>Copy Full Message</span>
                 </>
               )}
             </button>

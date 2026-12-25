@@ -4,12 +4,12 @@ import ContactHub from "../components/contactHub";
 export const metadata: Metadata = {
   title: "Contact & Connect | Farid Firdaus",
   description:
-    "Get in touch with Farid Firdaus for software engineering opportunities, application security (AppSec) research, or technical collaboration.",
+    "Contact Farid Firdaus for full-time or contract software engineering roles, backend architecture, application security reviews, or technical collaboration.",
 };
 
 export default function ContactPage() {
   return (
-    <main className="min-h-screen pt-24 pb-20">
+    <main id="main-content" className="min-h-screen pt-24 pb-20">
       <ContactHub />
     </main>
   );

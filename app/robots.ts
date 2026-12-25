@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
+import { siteConfig } from "@/data/profile";
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = "https://portfolio-website-next-coral.vercel.app";
+  const baseUrl = siteConfig.siteUrl;
   return {
     rules: [
       {
@@ -10,5 +11,6 @@ export default function robots(): MetadataRoute.Robots {
       },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,
+    host: baseUrl,
   };
 }

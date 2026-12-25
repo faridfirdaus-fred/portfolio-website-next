@@ -8,14 +8,14 @@ import {
   FaClock,
   FaGithub,
   FaLinkedin,
-  FaInstagram,
-  FaFacebook,
-  FaReddit,
   FaChevronDown,
   FaEnvelope,
+  FaGlobe,
+  FaFileAlt,
 } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import ContactForm from "./contactForm";
+import { languages, siteConfig } from "@/data/profile";
 
 const faqs = [
   {
@@ -44,7 +44,7 @@ const ContactHub: React.FC = () => {
   const [copied, setCopied] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-  const email = "faridfirdaus.mail@gmail.com";
+  const email = siteConfig.email;
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(email);
@@ -103,34 +103,68 @@ const ContactHub: React.FC = () => {
                   )}
                 </button>
               </div>
-              {copied && (
-                <span className="text-xs text-emerald-700 font-semibold mt-1 block">
-                  Email copied to clipboard!
-                </span>
-              )}
+              <span
+                role="status"
+                aria-live="polite"
+                className={`text-xs text-emerald-700 font-semibold mt-1 block ${
+                  copied ? "" : "sr-only"
+                }`}
+              >
+                {copied ? "Email copied to clipboard!" : ""}
+              </span>
             </div>
 
-            {/* Location & Timezone Details */}
+            {/* Location, language & availability details */}
             <div className="space-y-3 text-sm opacity-85">
               <div className="flex items-center gap-3">
                 <FaMapMarkerAlt className="w-4 h-4 text-primary shrink-0" />
-                <span>Ciamis, West Java, Indonesia (UTC+7)</span>
+                <span>{siteConfig.location}</span>
               </div>
               <div className="flex items-center gap-3">
                 <FaClock className="w-4 h-4 text-primary shrink-0" />
                 <span>Typical response time: within 24 hours</span>
               </div>
+              <div className="flex items-center gap-3">
+                <FaGlobe className="w-4 h-4 text-primary shrink-0" />
+                <span>
+                  {languages.map((lang) => `${lang.name} (${lang.level})`).join(" · ")}
+                </span>
+              </div>
+              <div className="flex items-start gap-3">
+                <FaFileAlt className="w-4 h-4 text-primary shrink-0 mt-1" />
+                <span className="flex flex-wrap gap-x-3 gap-y-1">
+                  <a
+                    href={siteConfig.cv.en}
+                    download="farid_firdaus_cv_english.pdf"
+                    className="font-semibold underline underline-offset-4 hover:opacity-70"
+                  >
+                    CV (EN)
+                  </a>
+                  <a
+                    href={siteConfig.cv.id}
+                    download="farid_firdaus_cv_indonesia.pdf"
+                    className="font-semibold underline underline-offset-4 hover:opacity-70"
+                  >
+                    CV (ID)
+                  </a>
+                </span>
+              </div>
             </div>
 
             {/* Status Indicator */}
-            <div className="mt-6 pt-5 border-t border-primary/15 flex items-center gap-3">
-              <span className="relative flex h-3 w-3">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-600"></span>
-              </span>
-              <span className="text-xs font-semibold text-primary/90">
-                Active for Opportunities &amp; AppSec Projects
-              </span>
+            <div className="mt-6 pt-5 border-t border-primary/15 space-y-1.5">
+              <div className="flex items-center gap-3">
+                <span className="relative flex h-3 w-3">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-600"></span>
+                </span>
+                <span className="text-xs font-semibold text-primary/90">
+                  {siteConfig.availability.roles}
+                </span>
+              </div>
+              <p className="text-xs text-primary/70 pl-6">
+                {siteConfig.availability.workMode}
+              </p>
             </div>
           </div>
 
@@ -139,9 +173,9 @@ const ContactHub: React.FC = () => {
             <h3 className="text-lg font-bold tracking-tight font-outfit text-primary mb-4">
               Verified Profiles
             </h3>
-            <div className="grid grid-cols-2 gap-3 text-xs sm:text-sm font-semibold">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm font-semibold">
               <a
-                href="https://github.com/faridfirdaus-fred"
+                href={siteConfig.socials.github}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2.5 p-3 rounded-xl bg-[#F6F4F0] border border-primary/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_1px_2px_rgba(32,19,21,0.05)] hover:bg-primary hover:text-secondary hover:border-primary transition-all"
@@ -150,7 +184,7 @@ const ContactHub: React.FC = () => {
                 <span className="truncate">GitHub</span>
               </a>
               <a
-                href="https://www.linkedin.com/in/farid-firdaus/"
+                href={siteConfig.socials.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2.5 p-3 rounded-xl bg-[#F6F4F0] border border-primary/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_1px_2px_rgba(32,19,21,0.05)] hover:bg-primary hover:text-secondary hover:border-primary transition-all"
@@ -159,40 +193,13 @@ const ContactHub: React.FC = () => {
                 <span className="truncate">LinkedIn</span>
               </a>
               <a
-                href="https://x.com/freddem4rco"
+                href={siteConfig.socials.x}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2.5 p-3 rounded-xl bg-[#F6F4F0] border border-primary/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_1px_2px_rgba(32,19,21,0.05)] hover:bg-primary hover:text-secondary hover:border-primary transition-all"
               >
                 <FaXTwitter className="w-4 h-4 shrink-0" />
                 <span className="truncate">@freddem4rco</span>
-              </a>
-              <a
-                href="https://www.instagram.com/rid.fir"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2.5 p-3 rounded-xl bg-[#F6F4F0] border border-primary/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_1px_2px_rgba(32,19,21,0.05)] hover:bg-primary hover:text-secondary hover:border-primary transition-all"
-              >
-                <FaInstagram className="w-4 h-4 shrink-0" />
-                <span className="truncate">@rid.fir</span>
-              </a>
-              <a
-                href="https://www.facebook.com/farid.forster.5"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2.5 p-3 rounded-xl bg-[#F6F4F0] border border-primary/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_1px_2px_rgba(32,19,21,0.05)] hover:bg-primary hover:text-secondary hover:border-primary transition-all"
-              >
-                <FaFacebook className="w-4 h-4 shrink-0" />
-                <span className="truncate">Farid Fred</span>
-              </a>
-              <a
-                href="https://www.reddit.com/user/Miserable-Yard4496/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2.5 p-3 rounded-xl bg-[#F6F4F0] border border-primary/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_1px_2px_rgba(32,19,21,0.05)] hover:bg-primary hover:text-secondary hover:border-primary transition-all"
-              >
-                <FaReddit className="w-4 h-4 shrink-0" />
-                <span className="truncate">Reddit</span>
               </a>
             </div>
           </div>
