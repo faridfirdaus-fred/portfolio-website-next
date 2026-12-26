@@ -253,15 +253,15 @@ export const projects: Project[] = [
     isPrivate: false,
   },
   {
-    id: "portofolio",
+    id: "portfolio",
     title: "Tactile Editorial Portfolio Platform",
     category: "fullstack",
     badge: "High-Performance Web Platform",
     description:
       "Personal portfolio platform engineered on Next.js 16 App Router & React 19. Designed for snappy interactions, minimal bundle weight, subtle SVG grain texture, and clean editorial rhythm.",
     tags: ["Next.js 16", "React 19", "Tailwind CSS", "TypeScript", "Performance"],
-    image: "/projects/portfolio-next.webp",
-    githubUrl: "https://github.com/faridfirdaus-fred/portofolio",
+    image: "/projects/portfolio.webp",
+    githubUrl: "https://github.com/faridfirdaus-fred/portfolio",
     liveUrl: "https://faridfirdaus.cv/",
     isPrivate: false,
   },

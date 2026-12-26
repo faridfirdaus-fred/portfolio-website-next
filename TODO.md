@@ -7,7 +7,7 @@
 
 ## Progress 26 Des 2026 — redesign lanjutan, Next.js 16, repo rename
 
-- [x] Repo di-rename menjadi `faridfirdaus-fred/portofolio`; remote, `package.json`, README, CLAUDE.md, dan referensi kode diselaraskan.
+- [x] Naming diseragamkan ke English: repo GitHub, folder lokal, README, package, dan aset memakai `portfolio` (menggantikan `portofolio` / `portfolio-website-next`).
 - [x] Upgrade Next.js 15 → 16.5.3 (flat ESLint `eslint .`, tanpa `--turbopack`, perbaikan effect React di `workSection`, `images.qualities` di `next.config.ts`).
 - [x] Prinsip desain baru diterapkan:
   - [x] Magnetic `Button` (hanya pointer halus/non-reduced-motion, maks ~4px).

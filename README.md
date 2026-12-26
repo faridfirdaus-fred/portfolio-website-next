@@ -1,4 +1,4 @@
-# Farid Firdaus — Portfolio Platform
+# Farid Firdaus — Portfolio
 
 Personal portfolio for Farid Firdaus, a Software Engineer and Application Security practitioner. Built with Next.js 16 (App Router), React 19, TypeScript, and Tailwind CSS, with a tactile editorial design system.
 

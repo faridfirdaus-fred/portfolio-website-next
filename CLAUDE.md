@@ -1,6 +1,6 @@
-# Farid Firdaus | Portofolio
+# Farid Firdaus | Portfolio
 
-Engineering-grade portfolio website showcasing Software Engineering and Application Security (AppSec) focus. Repository: `faridfirdaus-fred/portofolio`.
+Engineering-grade portfolio website showcasing Software Engineering and Application Security (AppSec) focus. Repository: `faridfirdaus-fred/portfolio`.
 
 ## Tech Stack & Architecture
 
