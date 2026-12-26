@@ -42,31 +42,38 @@ const Hero = () => {
               : { duration: 0.35, ease: [0.22, 1, 0.36, 1] }
           }
         >
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full surface-well text-xs font-semibold tracking-wider uppercase text-primary/90 mb-5">
-            <span>Open to full-time &amp; contract roles · Remote (UTC+7)</span>
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 mb-5 text-xs font-semibold text-primary/80">
+            <span className="inline-flex items-center gap-2">
+              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-accent" />
+              <span>Open to full-time &amp; contract roles</span>
+            </span>
+            <span aria-hidden="true" className="hidden sm:inline-block h-3 w-px bg-primary/25" />
+            <span className="text-primary/70">Remote (UTC+7)</span>
           </div>
 
-          <p className="text-xs md:text-sm font-bold uppercase tracking-[0.18em] text-primary/60 font-outfit mb-3">
-            Farid Firdaus · Software Engineer &amp; Application Security
+          <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs md:text-sm font-bold uppercase tracking-[0.16em] text-primary/70 font-outfit mb-3">
+            <span>Farid Firdaus</span>
+            <span aria-hidden="true" className="inline-block h-3 w-px bg-primary/25" />
+            <span>Software Engineer &amp; Application Security</span>
           </p>
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mt-1 font-outfit text-primary max-w-2xl">
-            I build backend &amp; security systems that protect revenue.
+            I build secure web products, from polished UI to hardened backend.
           </h1>
           <p className="mt-4 text-base md:text-lg font-normal leading-relaxed text-primary/80 max-w-xl">
-            Software engineer with hands-on experience building
-            multi-tenant ticketing, cloud platforms, and an early-stage live
-            SaaS product. I harden systems across data, access control, and
-            delivery so they stay reliable when business depends on them.
+            Fullstack software engineer with a frontend-first approach and
+            strong backend and security depth. I&apos;ve shipped an early-stage
+            SaaS, a multi-tenant ticketing platform, and cloud tooling —
+            building responsive, accessible UI and hardening the APIs behind it.
           </p>
 
           {/* Proof stats */}
-          <div className="w-full max-w-xl grid grid-cols-3 gap-3 mt-7 pt-6 border-t border-primary/15">
+          <div className="w-full max-w-xl grid grid-cols-3 gap-1.5 sm:gap-3 mt-7 pt-6 border-t border-primary/15">
             {heroStats.map((stat) => (
               <div key={stat.label}>
                 <div className="text-2xl sm:text-3xl font-extrabold tracking-tight font-outfit text-primary">
                   {stat.value}
                 </div>
-                <div className="text-[11px] sm:text-xs font-semibold uppercase tracking-wide text-primary/65 mt-1 leading-snug">
+                <div className="mt-1 whitespace-nowrap text-[9px] min-[360px]:text-[10px] sm:text-xs font-semibold uppercase tracking-normal sm:tracking-wide text-primary/70 leading-snug">
                   {stat.label}
                 </div>
               </div>
@@ -74,20 +81,25 @@ const Hero = () => {
           </div>
 
           {/* Action Buttons */}
-          <div className="flex flex-wrap items-center gap-3 mt-7">
+          <div className="flex w-full flex-col items-stretch gap-3 mt-7 sm:flex-row sm:flex-wrap sm:items-center">
             <Button
               href={siteConfig.cv.en}
               variant="primary"
+              className="w-full sm:w-auto"
               download="farid_firdaus_cv_english.pdf"
             >
               Download CV
             </Button>
-            <Button href="/work" variant="secondary">
+            <Button
+              href="/work"
+              variant="secondary"
+              className="w-full sm:w-auto"
+            >
               View Selected Work
             </Button>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary/80 hover:text-primary transition-colors"
+              className="order-2 sm:order-none inline-flex w-full items-center justify-center gap-1.5 py-2 text-sm font-semibold text-primary/80 hover:text-primary transition-colors sm:w-auto sm:py-0"
             >
               <span>Get in touch</span>
               <FaArrowRight className="w-3 h-3" aria-hidden="true" />
@@ -113,40 +125,16 @@ const Hero = () => {
           }
         >
           <div className="relative w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80">
-            {/* Recessed architectural offset backing sheet */}
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 translate-x-3 translate-y-3 rounded-3xl surface-well"
-            />
-
-            {/* Precision hairline corner registration ticks */}
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-2.5 -left-2.5 w-4 h-4 border-t border-l border-primary/40"
-            />
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-2.5 -right-2.5 w-4 h-4 border-t border-r border-primary/40"
-            />
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -bottom-5 -left-2.5 w-4 h-4 border-b border-l border-primary/40"
-            />
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -bottom-5 -right-5 w-4 h-4 border-b border-r border-primary/40"
-            />
-
             {/* Elevated paper mat framing the portrait */}
-            <div className="relative z-10 w-full h-full rounded-3xl p-2 surface-paper shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_18px_40px_-18px_rgba(32,19,21,0.34)]">
-              <div className="relative w-full h-full rounded-[1.1rem] overflow-hidden border border-primary/15 bg-surface-recessed">
+            <div className="relative z-10 w-full h-full rounded-2xl p-2 surface-paper">
+              <div className="relative w-full h-full rounded-[1.1rem] overflow-hidden border border-primary/10 bg-surface-recessed">
                 <Image
                   src="/faridhero.webp"
                   alt="Farid Firdaus | Software Engineer & Application Security"
                   fill
                   priority
                   sizes="(max-width: 768px) 256px, 320px"
-                  className="object-cover object-top hover:scale-105 transition-transform duration-500"
+                  className="object-cover object-top hover:scale-[1.03] transition-transform duration-300"
                 />
               </div>
             </div>

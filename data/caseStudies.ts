@@ -33,7 +33,7 @@ export const caseStudies: CaseStudy[] = [
     role: "Software Engineer",
     timeline: "2026 – Present",
     summary:
-      "A multi-tenant event ticketing platform that unifies online and on-the-spot sales over one inventory, with anti-scalping limits, server-validated QR check-in, and auditable settlement.",
+      "A multi-tenant event ticketing platform that unifies online and on-the-spot sales over one inventory, with anti-scalping limits, server-validated QR check-in, and auditable settlement. I own the entire frontend/UI end to end and contribute to the backend domain and API.",
     businessContext:
       "Event organizers lose revenue and trust when tickets are oversold, hoarded for resale, checked in with manual lists, or reconciled in spreadsheets. TemuTix is designed so every ticket, payment, and gate decision is traceable. Product metrics will be reported after launch.",
     problem: [
@@ -47,6 +47,14 @@ export const caseStudies: CaseStudy[] = [
       "UI must never invent payment, quota, limit, or check-in status; the backend is the source of truth.",
     ],
     approach: [
+      {
+        title: "Frontend and UI owned end to end",
+        body: "Designed and built the complete interface: public event discovery, ticket checkout, Tiket Saya, and TemuTix Studio organizer flows. The UI is mobile-first for mid-range Android over 4G and treats backend state as the source of truth.",
+      },
+      {
+        title: "Server-authoritative UI states",
+        body: "Payment, quota, purchase limit, and check-in states are never guessed client-side. Optimistic updates are deliberately excluded on money and access paths, and the UI surfaces specific rejection reasons such as sold out, limit reached, expired, or already used.",
+      },
       {
         title: "One inventory, two channels",
         body: "Online and on-the-spot sales share a single inventory with Redis-backed reservation handling to prevent double-selling when traffic spikes.",
@@ -103,7 +111,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "egcloud-caas",
-    status: "Pre-launch · Internship",
+    status: "Pre-launch internship",
     role: "Software Engineering Intern (Frontend & Security Hardening)",
     timeline: "May 2026 – July 2026",
     team: "PT Exempli Gratia Indonesia",

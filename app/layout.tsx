@@ -25,7 +25,7 @@ const siteUrl = siteConfig.siteUrl;
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#E5E4E3",
+  themeColor: "#F4F3EF",
   colorScheme: "light",
 };
 
@@ -36,15 +36,18 @@ export const metadata: Metadata = {
     template: "%s | Farid Firdaus",
   },
   description:
-    "Portfolio of Farid Firdaus, Software Engineer & Application Security practitioner. Early-stage SaaS, multi-tenant backends, and secure systems built to stay reliable.",
+    "Portfolio of Farid Firdaus, fullstack Software Engineer & Application Security practitioner. Polished, accessible frontends backed by secure APIs, multi-tenant systems, and production-ready delivery.",
   keywords: [
     "Farid Firdaus",
     "Software Engineer",
     "Application Security",
     "AppSec",
+    "Fullstack Engineer",
+    "Frontend Engineer",
     "Backend Engineer",
     "Fullstack Developer",
     "Cretivite",
+    "TemuTix",
     "Next.js",
     "TypeScript",
     "PostgreSQL",
@@ -60,14 +63,14 @@ export const metadata: Metadata = {
     url: siteUrl,
     title: "Farid Firdaus | Software Engineer & Application Security",
     description:
-      "Early-stage SaaS, multi-tenant backends, and secure systems. Software engineer focused on backend engineering and application security.",
+      "Polished, accessible frontends, secure multi-tenant backends, and reliable delivery. Fullstack software engineer focused on frontend, backend, and application security.",
     siteName: "Farid Firdaus Portfolio",
   },
   twitter: {
     card: "summary_large_image",
     title: "Farid Firdaus | Software Engineer & Application Security",
     description:
-      "Early-stage SaaS, multi-tenant backends, and secure systems. Software engineer focused on backend engineering and application security.",
+      "Polished, accessible frontends, secure multi-tenant backends, and reliable delivery. Fullstack software engineer focused on frontend, backend, and application security.",
     creator: "@freddem4rco",
   },
   icons: {

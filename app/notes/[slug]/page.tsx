@@ -5,7 +5,6 @@ import {
   FaArrowLeft,
   FaArrowRight,
   FaCheckCircle,
-  FaPenNib,
 } from "react-icons/fa";
 import { engineeringNotes, notesBySlug } from "@/data/notes";
 import { siteConfig } from "@/data/profile";
@@ -95,11 +94,11 @@ const NotePage = async ({ params }: NotePageProps) => {
 
         <header className="pb-8 mb-8 border-b border-primary/15">
           <div className="flex flex-wrap items-center gap-2.5 mb-4">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full surface-well text-[11px] font-bold uppercase tracking-wider text-primary/85">
-              <FaPenNib className="w-3 h-3" aria-hidden="true" />
-              <span>{note.category}</span>
+            <span className="text-xs font-bold uppercase tracking-[0.16em] text-primary/70 font-outfit">
+              {note.category}
             </span>
-            <span className="text-xs font-mono text-primary/60">
+            <span aria-hidden="true" className="h-3 w-px bg-primary/25" />
+            <span className="text-xs font-mono text-primary/70">
               {note.readingTime}
             </span>
           </div>
@@ -124,7 +123,7 @@ const NotePage = async ({ params }: NotePageProps) => {
                 ))}
               </div>
               {section.bullets && (
-                <ul className="mt-4 space-y-2 rounded-2xl surface-paper p-5">
+                <ul className="mt-4 space-y-2 rounded-xl surface-paper p-5">
                   {section.bullets.map((bullet) => (
                     <li
                       key={bullet}
@@ -143,7 +142,7 @@ const NotePage = async ({ params }: NotePageProps) => {
           ))}
         </div>
 
-        <section className="mt-12 rounded-2xl surface-paper p-6">
+        <section className="mt-12 rounded-xl surface-paper p-6">
           <h2 className="text-lg font-bold tracking-tight font-outfit text-primary mb-3">
             Key Takeaways
           </h2>
@@ -167,7 +166,7 @@ const NotePage = async ({ params }: NotePageProps) => {
           {note.stack.map((item) => (
             <span
               key={item}
-              className="px-2.5 py-1 rounded-md text-xs font-medium bg-[#E2DFDA] text-primary/85 border border-primary/10"
+              className="px-2.5 py-1 rounded-md text-xs font-medium bg-surface-recessed text-primary/85 border border-primary/10"
             >
               {item}
             </span>
@@ -175,7 +174,7 @@ const NotePage = async ({ params }: NotePageProps) => {
         </div>
 
         {note.relatedCaseStudySlug && (
-          <div className="mt-10 rounded-3xl bg-espresso-band text-secondary p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
+          <div className="mt-10 rounded-2xl bg-espresso-band text-secondary p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-secondary/60 font-outfit mb-1.5">
                 Related Case Study
@@ -196,7 +195,7 @@ const NotePage = async ({ params }: NotePageProps) => {
 
         {otherNotes.length > 0 && (
           <section className="mt-14 pt-8 border-t border-primary/15">
-            <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-primary/60 font-outfit mb-4">
+            <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-primary/70 font-outfit mb-4">
               More Notes
             </h2>
             <div className="space-y-3">
@@ -204,13 +203,13 @@ const NotePage = async ({ params }: NotePageProps) => {
                 <Link
                   key={item.slug}
                   href={`/notes/${item.slug}`}
-                  className="group flex items-center justify-between gap-4 rounded-2xl surface-paper surface-paper-interactive p-4 sm:p-5"
+                  className="group flex items-center justify-between gap-4 rounded-xl surface-paper surface-paper-interactive p-4 sm:p-5"
                 >
                   <span className="text-sm font-semibold text-primary leading-snug">
                     {item.title}
                   </span>
                   <FaArrowRight
-                    className="w-3 h-3 text-primary/60 shrink-0 transition-transform group-hover:translate-x-0.5"
+                    className="w-3 h-3 text-primary/70 shrink-0 transition-transform group-hover:translate-x-0.5"
                     aria-hidden="true"
                   />
                 </Link>

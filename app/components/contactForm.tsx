@@ -64,7 +64,7 @@ const ContactForm: React.FC = () => {
   };
 
   return (
-    <div className="w-full h-full rounded-3xl surface-paper p-6 sm:p-8 md:p-10 flex flex-col">
+    <div className="w-full h-full rounded-2xl surface-paper p-6 sm:p-8 md:p-10 flex flex-col">
       <div className="mb-6">
         <h2 className="text-2xl font-bold tracking-tight font-outfit text-primary">
           Draft &amp; Send Message
@@ -108,7 +108,7 @@ const ContactForm: React.FC = () => {
             type="text"
             id="subject"
             name="subject"
-            placeholder="Role opportunity / Backend project / AppSec review"
+            placeholder="Role, project, or security review"
             value={formData.subject}
             onChange={handleChange}
             className="w-full px-4 py-2.5 rounded-xl surface-input text-primary placeholder:text-primary/45 focus:outline-none text-base sm:text-sm transition-all"
@@ -147,7 +147,7 @@ const ContactForm: React.FC = () => {
       {/* Alternative dispatch links & copied status */}
       {dispatched && (
         <div
-          className="mt-5 p-4 rounded-2xl surface-well space-y-3"
+          className="mt-5 p-4 rounded-xl surface-well space-y-3"
           role="status"
           aria-live="polite"
         >
@@ -176,7 +176,7 @@ const ContactForm: React.FC = () => {
             >
               {copied ? (
                 <>
-                  <FaCheck className="w-3 h-3 text-emerald-600" aria-hidden="true" />
+                  <FaCheck className="w-3 h-3 text-accent" aria-hidden="true" />
                   <span>Copied!</span>
                 </>
               ) : (

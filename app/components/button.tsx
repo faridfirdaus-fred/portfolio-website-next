@@ -1,4 +1,6 @@
-import React from "react";
+"use client";
+
+import React, { useRef } from "react";
 
 import Link from "next/link";
 
@@ -16,6 +18,10 @@ interface ButtonProps {
   "aria-label"?: string;
 }
 
+type MagneticElement = HTMLAnchorElement | HTMLButtonElement;
+
+const MAGNETIC_MAX_OFFSET = 4;
+
 const Button: React.FC<ButtonProps> = ({
   onClick,
   children,
@@ -29,17 +35,50 @@ const Button: React.FC<ButtonProps> = ({
   download,
   "aria-label": ariaLabel,
 }) => {
+  const elementRef = useRef<MagneticElement | null>(null);
+
+  const handlePointerMove = (event: React.PointerEvent<MagneticElement>) => {
+    if (event.pointerType !== "mouse") return;
+    if (typeof window === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+    const element = elementRef.current;
+    if (!element) return;
+
+    const rect = element.getBoundingClientRect();
+    const relativeX = event.clientX - (rect.left + rect.width / 2);
+    const relativeY = event.clientY - (rect.top + rect.height / 2);
+    const offsetX = Math.max(
+      -MAGNETIC_MAX_OFFSET,
+      Math.min(MAGNETIC_MAX_OFFSET, relativeX * 0.16)
+    );
+    const offsetY = Math.max(
+      -MAGNETIC_MAX_OFFSET,
+      Math.min(MAGNETIC_MAX_OFFSET, relativeY * 0.22)
+    );
+
+    element.style.transform = `translate3d(${offsetX}px, ${offsetY}px, 0)`;
+  };
+
+  const handlePointerLeave = () => {
+    const element = elementRef.current;
+    if (element) {
+      element.style.transform = "translate3d(0, 0, 0)";
+    }
+  };
+
   const baseClasses =
-    "inline-flex items-center justify-center font-semibold rounded-full px-5 py-2.5 text-base tracking-wide transition-all duration-150 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-secondary";
+    "inline-flex items-center justify-center font-semibold rounded-full px-5 py-2.5 text-base tracking-wide transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-out will-change-transform cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-secondary motion-reduce:transition-none";
 
   const variantClasses = {
     primary:
-      "bg-gradient-to-b from-[#2B1A1D] to-[#1D1113] text-secondary border border-primary/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_2px_6px_-1px_rgba(32,19,21,0.28),0_1px_2px_rgba(32,19,21,0.2)] hover:from-[#331F23] hover:to-[#201315] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_8px_18px_-6px_rgba(32,19,21,0.36)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.985] active:shadow-[inset_0_2px_4px_rgba(0,0,0,0.4)]",
+      "bg-primary text-secondary border border-primary shadow-[0_1px_2px_rgba(23,27,31,0.2)] hover:bg-primary-elevated hover:shadow-[0_6px_14px_-6px_rgba(23,27,31,0.35)] active:opacity-90",
     secondary:
-      "bg-gradient-to-b from-[#F4F2EE] to-[#EAE7E2] text-primary border border-primary/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_1px_3px_rgba(32,19,21,0.08)] hover:border-primary hover:from-[#2B1A1D] hover:to-[#1D1113] hover:text-secondary hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_6px_16px_-6px_rgba(32,19,21,0.3)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.985]",
+      "bg-surface-elevated text-primary border border-primary/30 shadow-[0_1px_2px_rgba(23,27,31,0.06)] hover:border-primary hover:bg-primary hover:text-secondary active:opacity-90",
     outline:
-      "bg-transparent text-primary border border-primary/35 hover:border-primary hover:bg-primary/5 active:scale-[0.985]",
-    red: "bg-red-700 text-white border border-red-800/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_2px_6px_rgba(127,29,29,0.25)] hover:bg-red-800 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.985]",
+      "bg-transparent text-primary border border-primary/35 hover:border-primary hover:bg-primary/5 active:opacity-90",
+    red: "bg-red-700 text-white border border-red-800/40 hover:bg-red-800 active:opacity-90",
   }[variant];
 
   const combinedClasses = `${baseClasses} ${variantClasses} ${className}`;
@@ -48,6 +87,11 @@ const Button: React.FC<ButtonProps> = ({
     if (download || target === "_blank" || href.startsWith("mailto:") || href.startsWith("http")) {
       return (
         <a
+          ref={(node) => {
+            elementRef.current = node;
+          }}
+          onPointerMove={handlePointerMove}
+          onPointerLeave={handlePointerLeave}
           href={href}
           target={target}
           rel={rel}
@@ -60,7 +104,16 @@ const Button: React.FC<ButtonProps> = ({
       );
     }
     return (
-      <Link href={href} className={combinedClasses} aria-label={ariaLabel}>
+      <Link
+        ref={(node) => {
+          elementRef.current = node;
+        }}
+        onPointerMove={handlePointerMove}
+        onPointerLeave={handlePointerLeave}
+        href={href}
+        className={combinedClasses}
+        aria-label={ariaLabel}
+      >
         {children}
       </Link>
     );
@@ -68,6 +121,11 @@ const Button: React.FC<ButtonProps> = ({
 
   return (
     <button
+      ref={(node) => {
+        elementRef.current = node;
+      }}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
       type={type}
       onClick={onClick}
       disabled={disabled}

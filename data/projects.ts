@@ -39,7 +39,7 @@ export const projects: Project[] = [
     isPrivate: true,
     featured: true,
     caseStudySlug: "egcloud-caas",
-    role: "Software Engineering Intern · Frontend & AppSec",
+    role: "Software Engineering Intern, Frontend & AppSec",
     timeline: "May 2026 – July 2026",
     problem:
       "Cloud teams need self-service container deployment, live logs, and secure multi-tenant access without exposing tokens or other tenants' workspaces.",
@@ -55,16 +55,19 @@ export const projects: Project[] = [
     category: "fullstack",
     badge: "Multi-Tenant Ticketing & SaaS",
     description:
-      "In-development multi-tenant event ticketing platform uniting Online and On-The-Spot sales over a single inventory. Features NIK-bound anti-scalping purchase limits, server-side QR gate check-in, affiliate commission ledgers, and auditable financial settlements.",
+      "In-development multi-tenant event ticketing platform uniting online and on-the-spot sales over one shared inventory. I own the entire frontend/UI end-to-end — mobile-first event discovery, checkout, Tiket Saya, and TemuTix Studio — while contributing to backend domain models, Redis reservations, NIK-bound purchase limits, server-side QR check-in, affiliate ledgers, and auditable settlements.",
     tags: ["Next.js 16", "NestJS", "PostgreSQL", "Redis", "Cloudflare Workers", "Multi-Tenant"],
     image: "/projects/temutix-platform.webp",
+    liveUrl: "https://temutix.web.id",
     isPrivate: true,
     featured: true,
     caseStudySlug: "temutix-platform",
+    role: "Software Engineer",
     timeline: "2026 – Present",
     problem:
       "Event organizers lose revenue to ticket scalping, overselling, and manual reconciliation across online and gate sales.",
     highlights: [
+      "Full frontend/UI ownership end-to-end: event discovery, checkout, Tiket Saya, and TemuTix Studio",
       "NIK-bound anti-scalping limits over one online + gate inventory",
       "Server-side QR check-in, affiliate ledger & auditable settlements",
       "46 Prisma domain models backed by 1,139 backend test cases",
@@ -96,7 +99,7 @@ export const projects: Project[] = [
     id: "cretivite",
     title: "Cretivite | Digital Invitation SaaS & Digital Guest Book",
     category: "fullstack",
-    badge: "Live Early-Stage SaaS · Team Engineering",
+    badge: "Live Early-Stage SaaS, Team Engineering",
     description:
       "Early-stage live SaaS for digital wedding invitations at cretivite.com. As Software Engineer on a 4-person team, I built the digital guest book core: guest management, tokenized personal guest links, RSVP/wishes dedupe, idempotent check-in API with pax limits, paid-access guards, and attendance CSV export. Also shipped accessible UI across dashboard, checkout, admin, and branded 404 pages.",
     tags: ["Next.js 16", "React 19", "TypeScript", "Prisma", "PostgreSQL", "Accessibility", "CI/CD"],
@@ -250,15 +253,15 @@ export const projects: Project[] = [
     isPrivate: false,
   },
   {
-    id: "portfolio-next",
+    id: "portofolio",
     title: "Tactile Editorial Portfolio Platform",
     category: "fullstack",
     badge: "High-Performance Web Platform",
     description:
-      "Personal portfolio platform engineered on Next.js 15 App Router & React 19. Designed for sub-100ms interactions, zero bundle bloat, tactile SVG grain overlay, and 100/100 Lighthouse performance metrics.",
-    tags: ["Next.js 15", "React 19", "Tailwind CSS", "TypeScript", "Performance"],
+      "Personal portfolio platform engineered on Next.js 16 App Router & React 19. Designed for snappy interactions, minimal bundle weight, subtle SVG grain texture, and clean editorial rhythm.",
+    tags: ["Next.js 16", "React 19", "Tailwind CSS", "TypeScript", "Performance"],
     image: "/projects/portfolio-next.webp",
-    githubUrl: "https://github.com/faridfirdaus-fred/portfolio-website-next",
+    githubUrl: "https://github.com/faridfirdaus-fred/portofolio",
     liveUrl: "https://faridfirdaus.cv/",
     isPrivate: false,
   },

@@ -1,6 +1,6 @@
 # Farid Firdaus — Portfolio Platform
 
-Personal portfolio for Farid Firdaus, a Software Engineer and Application Security practitioner. Built with Next.js 15 (App Router), React 19, TypeScript, and Tailwind CSS, with a tactile editorial design system.
+Personal portfolio for Farid Firdaus, a Software Engineer and Application Security practitioner. Built with Next.js 16 (App Router), React 19, TypeScript, and Tailwind CSS, with a tactile editorial design system.
 
 ## Highlights
 
@@ -18,7 +18,7 @@ Personal portfolio for Farid Firdaus, a Software Engineer and Application Securi
 
 | Layer | Choice |
 | --- | --- |
-| Framework | Next.js 15 App Router |
+| Framework | Next.js 16 App Router |
 | Language | TypeScript |
 | UI | React 19, Tailwind CSS 3, Framer Motion 11, react-icons |
 | Analytics | `@vercel/analytics`, `@vercel/speed-insights` |

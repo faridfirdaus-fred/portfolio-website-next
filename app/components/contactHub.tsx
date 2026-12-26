@@ -9,7 +9,6 @@ import {
   FaGithub,
   FaLinkedin,
   FaChevronDown,
-  FaEnvelope,
   FaGlobe,
   FaFileAlt,
 } from "react-icons/fa";
@@ -21,7 +20,7 @@ const faqs = [
   {
     question: "What types of roles or engagements are you open to?",
     answer:
-      "I am open to full-time Software Engineering and Application Security (AppSec) roles, contract backend or full-stack architecture engagements, and focused security reviews or technical consultations.",
+      "I am open to full-time Software Engineering and Application Security (AppSec) roles, contract frontend, backend, or full-stack engagements, and focused security reviews or technical consultations.",
   },
   {
     question: "Are you available for remote or hybrid collaboration?",
@@ -56,10 +55,9 @@ const ContactHub: React.FC = () => {
     <div className="w-full max-w-6xl mx-auto px-6 md:px-12 py-8">
       {/* Page Header */}
       <div className="text-left mb-10 pb-8 border-b border-primary/15">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full surface-well text-xs font-semibold tracking-wider uppercase text-primary/90 mb-4">
-          <FaEnvelope className="w-3 h-3 text-primary" />
-          <span>Get In Touch</span>
-        </div>
+        <span className="inline-block text-xs font-bold uppercase tracking-[0.18em] text-primary/70 font-outfit mb-3">
+          Get In Touch
+        </span>
         <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight font-outfit text-primary">
           Let&apos;s Build Something Resilient
         </h1>
@@ -73,20 +71,20 @@ const ContactHub: React.FC = () => {
         {/* Left Column: Direct Info & Social Grid (5 Cols) */}
         <div className="lg:col-span-5 flex flex-col gap-6">
           {/* Quick Contact Card */}
-          <div className="rounded-3xl surface-paper p-6 sm:p-8">
+          <div className="rounded-2xl surface-paper p-6 sm:p-8">
             <h2 className="text-xl font-bold tracking-tight font-outfit text-primary mb-4">
               Direct Contact
             </h2>
 
             {/* Email Box with One-Click Copy */}
-            <div className="p-4 rounded-2xl surface-well mb-5">
-              <span className="block text-xs uppercase tracking-wider font-bold text-primary/65 mb-1 font-outfit">
+            <div className="p-4 rounded-xl surface-well mb-5">
+              <span className="block text-xs uppercase tracking-wider font-bold text-primary/70 mb-1 font-outfit">
                 Primary Email
               </span>
               <div className="flex items-center justify-between gap-2">
                 <a
                   href={`mailto:${email}`}
-                  className="font-mono text-sm sm:text-base font-semibold text-primary truncate hover:underline"
+                  className="min-w-0 flex-1 break-all font-mono text-xs sm:text-sm md:text-base font-semibold text-primary hover:underline"
                 >
                   {email}
                 </a>
@@ -94,10 +92,10 @@ const ContactHub: React.FC = () => {
                   type="button"
                   onClick={handleCopyEmail}
                   aria-label="Copy email address"
-                  className="p-2 rounded-xl bg-[#F6F4F0] border border-primary/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_1px_2px_rgba(32,19,21,0.06)] hover:bg-primary hover:text-secondary transition-all cursor-pointer shrink-0"
+                  className="p-2 rounded-xl bg-surface-elevated border border-primary/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_1px_2px_rgba(32,19,21,0.06)] hover:bg-primary hover:text-secondary transition-all cursor-pointer shrink-0"
                 >
                   {copied ? (
-                    <FaCheck className="w-4 h-4 text-emerald-600" />
+                    <FaCheck className="w-4 h-4 text-accent" />
                   ) : (
                     <FaCopy className="w-4 h-4" />
                   )}
@@ -106,7 +104,7 @@ const ContactHub: React.FC = () => {
               <span
                 role="status"
                 aria-live="polite"
-                className={`text-xs text-emerald-700 font-semibold mt-1 block ${
+                className={`text-xs text-accent font-semibold mt-1 block ${
                   copied ? "" : "sr-only"
                 }`}
               >
@@ -127,7 +125,7 @@ const ContactHub: React.FC = () => {
               <div className="flex items-center gap-3">
                 <FaGlobe className="w-4 h-4 text-primary shrink-0" />
                 <span>
-                  {languages.map((lang) => `${lang.name} (${lang.level})`).join(" · ")}
+                  {languages.map((lang) => `${lang.name} (${lang.level})`).join(", ")}
                 </span>
               </div>
               <div className="flex items-start gap-3">
@@ -155,8 +153,8 @@ const ContactHub: React.FC = () => {
             <div className="mt-6 pt-5 border-t border-primary/15 space-y-1.5">
               <div className="flex items-center gap-3">
                 <span className="relative flex h-3 w-3">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-600"></span>
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent/40"></span>
+                  <span className="relative inline-flex rounded-full h-3 w-3 bg-accent"></span>
                 </span>
                 <span className="text-xs font-semibold text-primary/90">
                   {siteConfig.availability.roles}
@@ -169,7 +167,7 @@ const ContactHub: React.FC = () => {
           </div>
 
           {/* Social Profiles Grid */}
-          <div className="rounded-3xl surface-paper p-6 sm:p-8">
+          <div className="rounded-2xl surface-paper p-6 sm:p-8">
             <h3 className="text-lg font-bold tracking-tight font-outfit text-primary mb-4">
               Verified Profiles
             </h3>
@@ -178,7 +176,7 @@ const ContactHub: React.FC = () => {
                 href={siteConfig.socials.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2.5 p-3 rounded-xl bg-[#F6F4F0] border border-primary/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_1px_2px_rgba(32,19,21,0.05)] hover:bg-primary hover:text-secondary hover:border-primary transition-all"
+                className="flex items-center gap-2.5 p-3 rounded-xl bg-surface-elevated border border-primary/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_1px_2px_rgba(32,19,21,0.05)] hover:bg-primary hover:text-secondary hover:border-primary transition-all"
               >
                 <FaGithub className="w-4 h-4 shrink-0" />
                 <span className="truncate">GitHub</span>
@@ -187,7 +185,7 @@ const ContactHub: React.FC = () => {
                 href={siteConfig.socials.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2.5 p-3 rounded-xl bg-[#F6F4F0] border border-primary/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_1px_2px_rgba(32,19,21,0.05)] hover:bg-primary hover:text-secondary hover:border-primary transition-all"
+                className="flex items-center gap-2.5 p-3 rounded-xl bg-surface-elevated border border-primary/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_1px_2px_rgba(32,19,21,0.05)] hover:bg-primary hover:text-secondary hover:border-primary transition-all"
               >
                 <FaLinkedin className="w-4 h-4 shrink-0" />
                 <span className="truncate">LinkedIn</span>
@@ -196,7 +194,7 @@ const ContactHub: React.FC = () => {
                 href={siteConfig.socials.x}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2.5 p-3 rounded-xl bg-[#F6F4F0] border border-primary/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_1px_2px_rgba(32,19,21,0.05)] hover:bg-primary hover:text-secondary hover:border-primary transition-all"
+                className="flex items-center gap-2.5 p-3 rounded-xl bg-surface-elevated border border-primary/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_1px_2px_rgba(32,19,21,0.05)] hover:bg-primary hover:text-secondary hover:border-primary transition-all"
               >
                 <FaXTwitter className="w-4 h-4 shrink-0" />
                 <span className="truncate">@freddem4rco</span>
@@ -238,7 +236,7 @@ const ContactHub: React.FC = () => {
             return (
               <div
                 key={index}
-                className="rounded-2xl surface-paper overflow-hidden transition-all"
+                className="rounded-xl surface-paper overflow-hidden transition-all"
               >
                 <button
                   type="button"

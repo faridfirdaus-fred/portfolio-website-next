@@ -19,10 +19,9 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px 84px",
-          backgroundColor: "#E5E4E3",
-          color: "#201315",
+          backgroundColor: "#F4F3EF",
+          color: "#171B1F",
           fontFamily: "sans-serif",
-          border: "18px solid #F3F1ED",
         }}
       >
         <div
@@ -43,9 +42,9 @@ export default function OpenGraphImage() {
               style={{
                 width: "48px",
                 height: "48px",
-                borderRadius: "14px",
-                backgroundColor: "#201315",
-                color: "#E5E4E3",
+                borderRadius: "12px",
+                backgroundColor: "#171B1F",
+                color: "#F4F3EF",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -68,17 +67,14 @@ export default function OpenGraphImage() {
 
           <div
             style={{
-              padding: "10px 22px",
-              borderRadius: "9999px",
-              backgroundColor: "#F3F1ED",
-              border: "1px solid rgba(32,19,21,0.18)",
               fontSize: "18px",
               fontWeight: 700,
-              letterSpacing: "0.06em",
+              letterSpacing: "0.08em",
               textTransform: "uppercase",
+              color: "rgba(23,27,31,0.65)",
             }}
           >
-            Software Engineer · AppSec
+            Software Engineer &amp; Application Security
           </div>
         </div>
 
@@ -98,16 +94,16 @@ export default function OpenGraphImage() {
               letterSpacing: "-0.03em",
             }}
           >
-            I build backend &amp; security systems that protect revenue.
+            I build secure web products, from polished UI to hardened backend.
           </div>
           <div
             style={{
               fontSize: "24px",
               lineHeight: 1.4,
-              color: "rgba(32,19,21,0.72)",
+              color: "rgba(23,27,31,0.7)",
             }}
           >
-            SaaS engineering · Multi-tenant backends · Application security
+            Fullstack engineering, accessible interfaces, secure backends
           </div>
         </div>
 
@@ -118,14 +114,14 @@ export default function OpenGraphImage() {
             gap: "36px",
             fontSize: "20px",
             fontWeight: 600,
-            color: "rgba(32,19,21,0.78)",
-            borderTop: "1px solid rgba(32,19,21,0.18)",
+            color: "rgba(23,27,31,0.75)",
+            borderTop: "1px solid rgba(23,27,31,0.16)",
             paddingTop: "28px",
           }}
         >
           <span>16 shipped projects</span>
-          <span>3.75 GPA · Informatics</span>
-          <span>Remote · UTC+7</span>
+          <span>3.75 GPA, Informatics</span>
+          <span>Remote, UTC+7</span>
         </div>
       </div>
     ),

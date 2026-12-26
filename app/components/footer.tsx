@@ -116,7 +116,7 @@ const Footer: React.FC = () => {
 
         <div className="mt-14 pt-8 border-t border-secondary/10 text-center flex flex-col sm:flex-row justify-between items-center text-xs opacity-70 gap-2">
           <p>&copy; {new Date().getFullYear()} {siteConfig.name}. All rights reserved.</p>
-          <p>Crafted with Next.js, TypeScript &amp; Tailwind CSS · Privacy-friendly analytics</p>
+          <p>Built with Next.js, TypeScript, and Tailwind CSS. Privacy-friendly analytics.</p>
         </div>
       </div>
     </footer>

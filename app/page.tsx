@@ -21,7 +21,7 @@ export default function Home() {
               Let&apos;s Work Together
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-outfit text-secondary">
-              Need a backend that stays reliable and secure?
+              Need a product that feels fast and stays secure?
             </h2>
             <p className="mt-3 text-sm sm:text-base text-secondary/75 leading-relaxed">
               {siteConfig.availability.roles}. {siteConfig.availability.workMode}.

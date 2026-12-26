@@ -10,8 +10,8 @@ export const siteConfig = {
   location: "Ciamis, West Java, Indonesia (UTC+7)",
   availability: {
     roles: "Open to full-time & contract roles",
-    workMode: "Remote (UTC+7) · hybrid or on-site in Indonesia",
-    focus: "Backend engineering, fullstack systems, and AppSec",
+    workMode: "Remote (UTC+7), hybrid or on-site in Indonesia",
+    focus: "Frontend & fullstack engineering, backend systems, and AppSec",
     // TODO(Farid): add start date / notice period once confirmed.
   },
   cv: {
@@ -26,38 +26,38 @@ export const siteConfig = {
 } as const;
 
 export const heroStats = [
-  { value: "16", label: "Shipped projects" },
-  { value: "93", label: "Routes shipped at EGCloud" },
-  { value: "3.75", label: "GPA · Informatics" },
+  { value: "16", label: "Projects shipped" },
+  { value: "3", label: "Product teams" },
+  { value: "3.75", label: "Informatics GPA" },
 ] as const;
 
 export const education = [
   {
     institution: "Universitas Siliwangi",
     degree: "Bachelor of Informatics (S1 Informatika)",
-    detail: "Semester 7 · Current GPA 3.75 / 4.00",
+    detail: "Semester 7, current GPA 3.75 / 4.00",
     period: "Expected graduation 2027",
   },
 ] as const;
 
 export const capabilities = [
   {
-    title: "Backend & Multi-Tenant Systems",
+    title: "Product UI & Fullstack Systems",
     description:
-      "Production APIs, data models, and workflows with clear tenancy boundaries, transactional integrity, and audit-friendly reporting.",
-    proof: "TemuTix · EGCloud · Cretivite guest book",
+      "Responsive, accessible interfaces backed by production APIs, clear tenancy boundaries, transactional integrity, and audit-friendly reporting.",
+    proof: "TemuTix frontend/UI, Cretivite guest book, EGCloud",
   },
   {
     title: "Security & AppSec",
     description:
       "Tokenized access, ownership checks, rate limiting, upload validation, RBAC, and OWASP-minded hardening baked into delivery.",
-    proof: "Paid-access guards · Token links · Rate limits",
+    proof: "Paid-access guards, token links, rate limits",
   },
   {
     title: "Cloud, Edge & Delivery",
     description:
       "Edge and serverless deployments, database migrations, CI gates, and performance budgets that keep releases predictable.",
-    proof: "Cloudflare Workers · Neon · Prisma · GitHub Actions",
+    proof: "Cloudflare Workers, Neon, Prisma, GitHub Actions",
   },
 ] as const;
 
@@ -67,7 +67,7 @@ export const experience = [
     company: "Cretivite",
     companyUrl: "https://cretivite.com",
     period: "2026 – Present",
-    mode: "Remote · Indonesia",
+    mode: "Remote, Indonesia",
     summary:
       "Early-stage digital invitation SaaS for hosts and event guests. Working across frontend, accessibility, QA, and backend/infrastructure on a 4-person engineering team.",
     highlights: [
@@ -83,6 +83,29 @@ export const experience = [
       "Prisma",
       "Tailwind CSS 4",
       "GitHub Actions",
+    ],
+  },
+  {
+    role: "Software Engineer",
+    company: "TemuTix",
+    companyUrl: "https://temutix.web.id",
+    period: "2026 – Present",
+    mode: "Indonesia",
+    summary:
+      "In-development multi-tenant event ticketing platform uniting online and on-the-spot sales over one shared inventory. I own the entire frontend/UI end to end and contribute to backend domain, API, and check-in work.",
+    highlights: [
+      "Own the full frontend/UI end-to-end: public event discovery, ticket checkout, Tiket Saya buyer wallet, and TemuTix Studio organizer flows, built mobile-first for mid-range Android over 4G.",
+      "Implement server-authoritative UI states for payment, quota, purchase limits, and QR check-in with explicit rejection reasons (sold out, limit reached, expired, already used) and no optimistic updates on money or access paths.",
+      "Backend contributions span 46 Prisma domain models, Redis-backed single-inventory reservations, NIK-bound purchase limits across channels, and ledger-based affiliate, refund, and settlement tracking, covered by 1,139 test cases across 116 spec files.",
+    ],
+    stack: [
+      "Next.js 16",
+      "NestJS",
+      "TypeScript",
+      "PostgreSQL",
+      "Redis",
+      "Cloudflare Workers",
+      "Prisma",
     ],
   },
   {
@@ -112,6 +135,18 @@ export const experience = [
 ] as const;
 
 export const skillGroups = [
+  {
+    label: "Frontend & UI",
+    items: [
+      "Next.js App Router",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS",
+      "Radix UI",
+      "Responsive UI",
+      "Accessibility (WCAG)",
+    ],
+  },
   {
     label: "Backend & Data",
     items: [

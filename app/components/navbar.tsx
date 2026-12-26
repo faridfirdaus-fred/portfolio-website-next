@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { FaBars, FaTimes, FaDownload } from "react-icons/fa";
@@ -17,10 +17,16 @@ const navItems = [
 const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolling, setScrolling] = useState(false);
+  const [menuOriginX, setMenuOriginX] = useState(0);
+  const menuToggleRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
 
   const toggleSidebar = () => {
-    setIsOpen(!isOpen);
+    if (!isOpen) {
+      const rect = menuToggleRef.current?.getBoundingClientRect();
+      setMenuOriginX(rect ? rect.left + rect.width / 2 : window.innerWidth - 24);
+    }
+    setIsOpen((open) => !open);
   };
 
   const isActive = (href: string) =>
@@ -43,8 +49,8 @@ const Navbar: React.FC = () => {
   }, []);
 
   const navClasses = scrolling
-    ? "bg-primary text-secondary shadow-[inset_0_-1px_0_rgba(229,228,227,0.1),0_10px_28px_-12px_rgba(32,19,21,0.45)] border-b border-primary/20"
-    : "bg-[#E5E4E3]/88 text-primary backdrop-blur-md border-b border-primary/12 shadow-[inset_0_-1px_0_rgba(255,255,255,0.5)]";
+    ? "bg-primary text-secondary shadow-[0_8px_24px_-14px_rgba(23,27,31,0.45)] border-b border-primary/20"
+    : "bg-secondary/85 text-primary backdrop-blur-md border-b border-primary/12";
 
   return (
     <nav
@@ -60,18 +66,24 @@ const Navbar: React.FC = () => {
           {siteConfig.name}
         </Link>
         <button
+          ref={menuToggleRef}
           onClick={toggleSidebar}
           aria-label="Toggle navigation menu"
           aria-expanded={isOpen}
+          aria-controls="mobile-menu"
           className="p-2 rounded-lg border border-current/20 focus:outline-none focus:ring-2 focus:ring-current"
         >
           {isOpen ? <FaTimes className="w-5 h-5" /> : <FaBars className="w-5 h-5" />}
         </button>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Drawer — scales from the menu toggle origin */}
       {isOpen && (
-        <div className="md:hidden bg-primary text-secondary border-t border-secondary/10 px-6 py-4 space-y-2">
+        <div
+          id="mobile-menu"
+          style={{ transformOrigin: `${menuOriginX}px 0px` }}
+          className="origin-menu-panel md:hidden bg-primary text-secondary border-t border-secondary/10 px-6 py-4 space-y-2"
+        >
           {navItems.map((item) => {
             const active = isActive(item.href);
             return (
@@ -134,7 +146,7 @@ const Navbar: React.FC = () => {
                     : "text-primary"
                   : scrolling
                   ? "text-secondary/60 hover:text-secondary"
-                  : "text-primary/60 hover:text-primary";
+                  : "text-primary/70 hover:text-primary";
 
                 return (
                   <Link

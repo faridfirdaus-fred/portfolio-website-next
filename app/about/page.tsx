@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FaArrowRight, FaDownload, FaShieldAlt } from "react-icons/fa";
+import { FaArrowRight, FaDownload } from "react-icons/fa";
 import { capabilities, education, languages, siteConfig, skillGroups } from "@/data/profile";
 
 export const metadata: Metadata = {
   title: "About | Farid Firdaus",
   description:
-    "About Farid Firdaus: software engineer focused on backend systems, application security, production SaaS delivery, and reliable infrastructure.",
+    "About Farid Firdaus: fullstack software engineer working across polished frontend interfaces, backend systems, application security, and production SaaS delivery.",
 };
 
 export default function AboutPage() {
@@ -15,10 +15,9 @@ export default function AboutPage() {
       <div className="w-full max-w-6xl mx-auto px-6 md:px-12 py-8">
         {/* Header */}
         <div className="text-left mb-10 pb-8 border-b border-primary/15">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full surface-well text-xs font-semibold tracking-wider uppercase text-primary/90 mb-4">
-            <FaShieldAlt className="w-3 h-3 text-primary" aria-hidden="true" />
-            <span>About</span>
-          </div>
+          <span className="inline-block text-xs font-bold uppercase tracking-[0.18em] text-primary/70 font-outfit mb-3">
+            About
+          </span>
           <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight font-outfit text-primary max-w-3xl">
             Engineer with a security-first bias
           </h1>
@@ -32,7 +31,7 @@ export default function AboutPage() {
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
           <div className="lg:col-span-7 space-y-4 text-sm sm:text-base text-primary/85 leading-relaxed">
             <p>
-              I am a software engineer working across backend, fullstack, and
+              I am a software engineer working across frontend, backend, and
               application security. My experience includes building an
               early-stage live SaaS (Cretivite), a multi-tenant event ticketing
               platform in development (TemuTix), a pre-launch cloud platform
@@ -47,6 +46,13 @@ export default function AboutPage() {
               automated through CI.
             </p>
             <p>
+              At TemuTix I own the entire frontend/UI end to end — from event
+              discovery and checkout to Tiket Saya and TemuTix Studio — while
+              contributing to backend domain models, Redis-backed single
+              inventory reservations, NIK-bound purchase limits, server-side
+              QR check-in, and auditable settlement ledgers.
+            </p>
+            <p>
               Outside product work I maintain open-source systems tooling:
               Rust GTK4 control centers, Linux kernel patches, hardware drivers,
               and security research experiments. I care about clear trade-offs,
@@ -54,25 +60,25 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <aside className="lg:col-span-5 rounded-3xl surface-paper p-6 sm:p-8">
+          <aside className="lg:col-span-5 rounded-2xl surface-paper p-6 sm:p-8">
             <h2 className="text-lg font-bold tracking-tight font-outfit text-primary mb-4">
               At a Glance
             </h2>
             <dl className="space-y-3 text-sm">
               <div>
-                <dt className="text-xs font-bold uppercase tracking-wider text-primary/55 font-outfit">
+                <dt className="text-xs font-bold uppercase tracking-wider text-primary/70 font-outfit">
                   Role
                 </dt>
                 <dd className="text-primary/85 mt-0.5">{siteConfig.role}</dd>
               </div>
               <div>
-                <dt className="text-xs font-bold uppercase tracking-wider text-primary/55 font-outfit">
+                <dt className="text-xs font-bold uppercase tracking-wider text-primary/70 font-outfit">
                   Location
                 </dt>
                 <dd className="text-primary/85 mt-0.5">{siteConfig.location}</dd>
               </div>
               <div>
-                <dt className="text-xs font-bold uppercase tracking-wider text-primary/55 font-outfit">
+                <dt className="text-xs font-bold uppercase tracking-wider text-primary/70 font-outfit">
                   Availability
                 </dt>
                 <dd className="text-primary/85 mt-0.5">
@@ -80,7 +86,7 @@ export default function AboutPage() {
                 </dd>
               </div>
               <div>
-                <dt className="text-xs font-bold uppercase tracking-wider text-primary/55 font-outfit">
+                <dt className="text-xs font-bold uppercase tracking-wider text-primary/70 font-outfit">
                   Education
                 </dt>
                 <dd className="text-primary/85 mt-0.5">
@@ -89,11 +95,11 @@ export default function AboutPage() {
                 </dd>
               </div>
               <div>
-                <dt className="text-xs font-bold uppercase tracking-wider text-primary/55 font-outfit">
+                <dt className="text-xs font-bold uppercase tracking-wider text-primary/70 font-outfit">
                   Languages
                 </dt>
                 <dd className="text-primary/85 mt-0.5">
-                  {languages.map((lang) => `${lang.name} (${lang.level})`).join(" · ")}
+                  {languages.map((lang) => `${lang.name} (${lang.level})`).join(", ")}
                 </dd>
               </div>
             </dl>
@@ -121,13 +127,16 @@ export default function AboutPage() {
 
         {/* Focus */}
         <section className="mb-16">
-          <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-primary/60 font-outfit mb-5">
+          <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-primary/70 font-outfit mb-5">
             What I Focus On
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-8">
             {capabilities.map((capability, index) => (
-              <article key={capability.title} className="rounded-2xl surface-paper p-6">
-                <span className="text-xs font-mono font-bold text-primary/50 mb-3 block">
+              <article
+                key={capability.title}
+                className="border-t border-primary/20 pt-5 flex flex-col"
+              >
+                <span className="text-xs font-mono font-bold text-primary/70 mb-3 block">
                   0{index + 1}
                 </span>
                 <h3 className="text-lg font-bold tracking-tight font-outfit text-primary mb-2">
@@ -136,7 +145,7 @@ export default function AboutPage() {
                 <p className="text-sm text-primary/80 leading-relaxed mb-4">
                   {capability.description}
                 </p>
-                <p className="pt-3.5 border-t border-primary/15 text-xs font-semibold text-primary/70">
+                <p className="mt-auto pt-4 border-t border-primary/10 text-xs font-semibold text-primary/70">
                   {capability.proof}
                 </p>
               </article>
@@ -146,12 +155,15 @@ export default function AboutPage() {
 
         {/* Skills */}
         <section className="mb-16">
-          <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-primary/60 font-outfit mb-5">
+          <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-primary/70 font-outfit mb-5">
             Skills &amp; Tools
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-8">
             {skillGroups.map((group) => (
-              <article key={group.label} className="rounded-2xl surface-paper p-5 sm:p-6">
+              <article
+                key={group.label}
+                className="border-t border-primary/20 pt-5"
+              >
                 <h3 className="text-base font-bold tracking-tight font-outfit text-primary mb-3">
                   {group.label}
                 </h3>
@@ -159,7 +171,7 @@ export default function AboutPage() {
                   {group.items.map((item) => (
                     <span
                       key={item}
-                      className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#E2DFDA] text-primary/85 border border-primary/10"
+                      className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-surface-recessed text-primary/85 border border-primary/10"
                     >
                       {item}
                     </span>
@@ -170,7 +182,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <div className="rounded-3xl surface-paper p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div className="rounded-2xl surface-paper p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <h2 className="text-xl font-extrabold tracking-tight font-outfit text-primary">
               Want the short version?

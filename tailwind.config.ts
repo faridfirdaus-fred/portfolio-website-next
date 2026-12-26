@@ -9,8 +9,12 @@ export default {
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",
-        primary: "#201315",
-        secondary: "#E5E4E3",
+        primary: {
+          DEFAULT: "#171B1F",
+          elevated: "#252B31",
+        },
+        secondary: "#F4F3EF",
+        accent: "#0E6B58",
         surface: {
           recessed: "var(--surface-recessed)",
           canvas: "var(--surface-canvas)",

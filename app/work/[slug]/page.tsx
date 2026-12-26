@@ -9,7 +9,6 @@ import {
   FaExternalLinkAlt,
   FaGithub,
   FaLock,
-  FaShieldAlt,
   FaUsers,
 } from "react-icons/fa";
 import { caseStudies, caseStudiesBySlug } from "@/data/caseStudies";
@@ -79,19 +78,18 @@ const CaseStudyPage = async ({ params }: CaseStudyPageProps) => {
 
         {/* Hero */}
         <header className="mb-12 pb-8 border-b border-primary/15">
-          <div className="flex flex-wrap items-center gap-2.5 mb-4">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full surface-well text-[11px] font-bold uppercase tracking-wider text-primary/85">
-              <FaShieldAlt className="w-3 h-3" aria-hidden="true" />
-              <span>Case Study</span>
-            </span>
-            <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#E1DED9] text-primary border border-primary/15">
-              {caseStudy.status}
-            </span>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-4 text-xs font-bold uppercase tracking-[0.16em] text-primary/70 font-outfit">
+            <span>Case Study</span>
+            <span aria-hidden="true" className="h-3 w-px bg-primary/25" />
+            <span>{caseStudy.status}</span>
             {project?.isPrivate && (
-              <span className="inline-flex items-center gap-1 text-[10px] font-mono font-semibold text-primary/65 uppercase">
-                <FaLock className="w-2.5 h-2.5" aria-hidden="true" />
-                <span>Proprietary</span>
-              </span>
+              <>
+                <span aria-hidden="true" className="h-3 w-px bg-primary/25" />
+                <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold">
+                  <FaLock className="w-2.5 h-2.5" aria-hidden="true" />
+                  <span>Proprietary</span>
+                </span>
+              </>
             )}
           </div>
 
@@ -104,25 +102,25 @@ const CaseStudyPage = async ({ params }: CaseStudyPageProps) => {
 
           <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8 pt-6 border-t border-primary/15 text-sm">
             <div>
-              <dt className="text-[11px] font-bold uppercase tracking-wider text-primary/55 font-outfit mb-1">
+              <dt className="text-[11px] font-bold uppercase tracking-wider text-primary/70 font-outfit mb-1">
                 Role
               </dt>
               <dd className="font-semibold text-primary/85">{caseStudy.role}</dd>
             </div>
             <div>
-              <dt className="text-[11px] font-bold uppercase tracking-wider text-primary/55 font-outfit mb-1">
+              <dt className="text-[11px] font-bold uppercase tracking-wider text-primary/70 font-outfit mb-1">
                 Timeline
               </dt>
               <dd className="font-semibold text-primary/85">{caseStudy.timeline}</dd>
             </div>
             <div>
-              <dt className="text-[11px] font-bold uppercase tracking-wider text-primary/55 font-outfit mb-1">
+              <dt className="text-[11px] font-bold uppercase tracking-wider text-primary/70 font-outfit mb-1">
                 Context
               </dt>
               <dd className="font-semibold text-primary/85">{caseStudy.team ?? "Independent project"}</dd>
             </div>
             <div>
-              <dt className="text-[11px] font-bold uppercase tracking-wider text-primary/55 font-outfit mb-1">
+              <dt className="text-[11px] font-bold uppercase tracking-wider text-primary/70 font-outfit mb-1">
                 Status
               </dt>
               <dd className="font-semibold text-primary/85">{caseStudy.status}</dd>
@@ -136,7 +134,7 @@ const CaseStudyPage = async ({ params }: CaseStudyPageProps) => {
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-secondary bg-gradient-to-b from-[#2B1A1D] to-[#1D1113] hover:opacity-90 transition-all py-2 px-3.5 rounded-lg border border-primary/80"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-secondary bg-primary hover:bg-primary-elevated transition-colors py-2 px-3.5 rounded-lg border border-primary"
                 >
                   <FaExternalLinkAlt className="w-3 h-3" aria-hidden="true" />
                   <span>Visit Live Product</span>
@@ -147,7 +145,7 @@ const CaseStudyPage = async ({ params }: CaseStudyPageProps) => {
                   href={project.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary bg-[#F6F4F0] hover:bg-primary hover:text-secondary transition-all py-2 px-3.5 rounded-lg border border-primary/20"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary bg-surface-elevated hover:bg-primary hover:text-secondary transition-colors py-2 px-3.5 rounded-lg border border-primary/20"
                 >
                   <FaGithub className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Source Code</span>
@@ -159,7 +157,7 @@ const CaseStudyPage = async ({ params }: CaseStudyPageProps) => {
 
         {/* Product visual */}
         {project?.image && (
-          <div className="relative w-full aspect-[16/9] rounded-3xl overflow-hidden surface-well p-1.5 mb-14">
+          <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden surface-well p-1.5 mb-14">
             <div className="relative w-full h-full rounded-[1.2rem] overflow-hidden border border-primary/10">
               <Image
                 src={project.image}
@@ -177,7 +175,7 @@ const CaseStudyPage = async ({ params }: CaseStudyPageProps) => {
         {/* Business context + Problem */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-14">
           <div className="lg:col-span-5">
-            <span className="inline-block text-xs font-bold uppercase tracking-[0.18em] text-primary/60 font-outfit mb-3">
+            <span className="inline-block text-xs font-bold uppercase tracking-[0.18em] text-primary/70 font-outfit mb-3">
               Business Context
             </span>
             <p className="text-base text-primary/85 leading-relaxed">
@@ -185,7 +183,7 @@ const CaseStudyPage = async ({ params }: CaseStudyPageProps) => {
             </p>
           </div>
 
-          <div className="lg:col-span-7 rounded-3xl surface-paper p-6 sm:p-8">
+          <div className="lg:col-span-7 rounded-2xl surface-paper p-6 sm:p-8">
             <h2 className="text-xl font-extrabold tracking-tight font-outfit text-primary mb-4">
               The Problem
             </h2>
@@ -205,12 +203,12 @@ const CaseStudyPage = async ({ params }: CaseStudyPageProps) => {
 
         {/* Constraints */}
         <section className="mb-14">
-          <span className="inline-block text-xs font-bold uppercase tracking-[0.18em] text-primary/60 font-outfit mb-4">
+          <span className="inline-block text-xs font-bold uppercase tracking-[0.18em] text-primary/70 font-outfit mb-4">
             Constraints &amp; Trade-offs
           </span>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {caseStudy.constraints.map((constraint, index) => (
-              <article key={constraint} className="rounded-2xl surface-paper p-5 sm:p-6">
+              <article key={constraint} className="rounded-xl surface-paper p-5 sm:p-6">
                 <span className="text-xs font-mono font-bold text-primary/50 mb-3 block">
                   0{index + 1}
                 </span>
@@ -222,12 +220,12 @@ const CaseStudyPage = async ({ params }: CaseStudyPageProps) => {
 
         {/* Approach */}
         <section className="mb-14">
-          <span className="inline-block text-xs font-bold uppercase tracking-[0.18em] text-primary/60 font-outfit mb-4">
+          <span className="inline-block text-xs font-bold uppercase tracking-[0.18em] text-primary/70 font-outfit mb-4">
             Engineering Approach
           </span>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {caseStudy.approach.map((item) => (
-              <article key={item.title} className="rounded-2xl surface-paper p-5 sm:p-6">
+              <article key={item.title} className="rounded-xl surface-paper p-5 sm:p-6">
                 <h3 className="text-lg font-bold tracking-tight font-outfit text-primary mb-2">
                   {item.title}
                 </h3>
@@ -238,13 +236,10 @@ const CaseStudyPage = async ({ params }: CaseStudyPageProps) => {
         </section>
 
         {/* Security */}
-        <section className="mb-14 rounded-3xl bg-espresso-band text-secondary p-6 sm:p-8">
-          <div className="flex items-center gap-2.5 mb-6">
-            <FaShieldAlt className="w-4 h-4" aria-hidden="true" />
-            <span className="text-xs font-bold uppercase tracking-[0.18em] font-outfit text-secondary/70">
-              Security &amp; Reliability Decisions
-            </span>
-          </div>
+        <section className="mb-14 rounded-2xl bg-espresso-band text-secondary p-6 sm:p-8">
+          <span className="block text-xs font-bold uppercase tracking-[0.18em] font-outfit text-secondary/70 mb-6">
+            Security &amp; Reliability Decisions
+          </span>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {caseStudy.security.map((item) => (
               <article key={item.title} className="border-t border-secondary/15 pt-4">
@@ -259,23 +254,23 @@ const CaseStudyPage = async ({ params }: CaseStudyPageProps) => {
 
         {/* Results */}
         <section className="mb-14">
-          <span className="inline-block text-xs font-bold uppercase tracking-[0.18em] text-primary/60 font-outfit mb-4">
+          <span className="inline-block text-xs font-bold uppercase tracking-[0.18em] text-primary/70 font-outfit mb-4">
             Verified Results
           </span>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
             {caseStudy.results.map((result) => (
-              <div key={result.label} className="rounded-2xl surface-paper p-5">
+              <div key={result.label} className="rounded-xl surface-paper p-5">
                 <div className="text-2xl sm:text-3xl font-extrabold tracking-tight font-outfit text-primary">
                   {result.value}
                 </div>
-                <div className="text-xs font-semibold text-primary/65 mt-1.5 leading-snug">
+                <div className="text-xs font-semibold text-primary/70 mt-1.5 leading-snug">
                   {result.label}
                 </div>
               </div>
             ))}
           </div>
           {caseStudy.resultsNote && (
-            <p className="mt-4 text-xs text-primary/60 leading-relaxed max-w-3xl">
+            <p className="mt-4 text-xs text-primary/70 leading-relaxed max-w-3xl">
               {caseStudy.resultsNote}
             </p>
           )}
@@ -284,14 +279,14 @@ const CaseStudyPage = async ({ params }: CaseStudyPageProps) => {
         {/* Stack + Lessons */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-14">
           <div className="lg:col-span-5">
-            <span className="inline-block text-xs font-bold uppercase tracking-[0.18em] text-primary/60 font-outfit mb-4">
+            <span className="inline-block text-xs font-bold uppercase tracking-[0.18em] text-primary/70 font-outfit mb-4">
               Stack
             </span>
             <div className="flex flex-wrap gap-1.5">
               {caseStudy.stack.map((item) => (
                 <span
                   key={item}
-                  className="px-2.5 py-1 rounded-md text-xs font-medium bg-[#E2DFDA] text-primary/85 border border-primary/10"
+                  className="px-2.5 py-1 rounded-md text-xs font-medium bg-surface-recessed text-primary/85 border border-primary/10"
                 >
                   {item}
                 </span>
@@ -299,7 +294,7 @@ const CaseStudyPage = async ({ params }: CaseStudyPageProps) => {
             </div>
           </div>
 
-          <div className="lg:col-span-7 rounded-3xl surface-paper p-6 sm:p-8">
+          <div className="lg:col-span-7 rounded-2xl surface-paper p-6 sm:p-8">
             <h2 className="text-xl font-extrabold tracking-tight font-outfit text-primary mb-4">
               What I Took Away
             </h2>
@@ -319,9 +314,9 @@ const CaseStudyPage = async ({ params }: CaseStudyPageProps) => {
 
         {/* Related engineering note */}
         {relatedNote && (
-          <section className="mb-8 rounded-3xl surface-paper p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <section className="mb-8 rounded-2xl surface-paper p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-              <span className="inline-block text-xs font-bold uppercase tracking-[0.18em] text-primary/60 font-outfit mb-1.5">
+              <span className="inline-block text-xs font-bold uppercase tracking-[0.18em] text-primary/70 font-outfit mb-1.5">
                 Engineering Note
               </span>
               <p className="text-base font-bold tracking-tight font-outfit text-primary">
@@ -339,10 +334,10 @@ const CaseStudyPage = async ({ params }: CaseStudyPageProps) => {
         )}
 
         {/* Cross links */}
-        <section className="rounded-3xl surface-paper p-6 sm:p-8">
+        <section className="rounded-2xl surface-paper p-6 sm:p-8">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-5">
             <div>
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-primary/60 font-outfit mb-2">
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-primary/70 font-outfit mb-2">
                 <FaUsers className="w-3 h-3" aria-hidden="true" />
                 <span>More Case Studies</span>
               </div>
