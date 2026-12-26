@@ -106,6 +106,8 @@ const personSchema = {
     siteConfig.socials.github,
     siteConfig.socials.linkedin,
     siteConfig.socials.x,
+    siteConfig.socials.instagram,
+    siteConfig.socials.threads,
   ],
   knowsAbout: [
     "Software Engineering",

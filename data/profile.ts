@@ -22,6 +22,8 @@ export const siteConfig = {
     github: "https://github.com/faridfirdaus-fred",
     linkedin: "https://www.linkedin.com/in/farid-firdaus/",
     x: "https://x.com/freddem4rco",
+    instagram: "https://www.instagram.com/rid.fir/",
+    threads: "https://www.threads.com/@rid.fir",
   },
 } as const;
 

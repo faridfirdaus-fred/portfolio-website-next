@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { FaLinkedin, FaGithub, FaEnvelope } from "react-icons/fa";
-import { FaXTwitter } from "react-icons/fa6";
+import { FaLinkedin, FaGithub, FaEnvelope, FaInstagram } from "react-icons/fa";
+import { FaXTwitter, FaThreads } from "react-icons/fa6";
 import { siteConfig } from "@/data/profile";
 
 const Footer: React.FC = () => {
@@ -69,6 +69,28 @@ const Footer: React.FC = () => {
                 >
                   <FaXTwitter className="w-4 h-4 shrink-0" />
                   <span>X (@freddem4rco)</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={siteConfig.socials.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 hover:text-white transition-colors opacity-80 hover:opacity-100"
+                >
+                  <FaInstagram className="w-4 h-4 shrink-0" />
+                  <span>Instagram (@rid.fir)</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={siteConfig.socials.threads}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 hover:text-white transition-colors opacity-80 hover:opacity-100"
+                >
+                  <FaThreads className="w-4 h-4 shrink-0" />
+                  <span>Threads (@rid.fir)</span>
                 </a>
               </li>
             </ul>
